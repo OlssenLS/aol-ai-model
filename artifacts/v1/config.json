@@ -1,0 +1,58 @@
+{
+  "features": [
+    "tmean",
+    "tmax",
+    "tmin",
+    "rh",
+    "prcp",
+    "wind",
+    "gwettop",
+    "dry_days",
+    "rain_7d",
+    "rain_14d",
+    "rain_30d",
+    "rh_delta_3d",
+    "rh_delta_7d",
+    "rh_mean_7d",
+    "tmean_7d",
+    "wind_7d",
+    "gwettop_7d",
+    "gwettop_trend_7d",
+    "doy_sin",
+    "doy_cos",
+    "dc",
+    "dmc",
+    "ffmc",
+    "isi",
+    "bui",
+    "fwi",
+    "oni",
+    "peat_frac"
+  ],
+  "dc_bins": [
+    -1000000000.0,
+    141,
+    261,
+    351,
+    1000000000.0
+  ],
+  "dc_classes": [
+    "Low",
+    "Medium",
+    "High",
+    "Critical"
+  ],
+  "m1_members": [
+    "mlp",
+    "catboost"
+  ],
+  "m2_model": "catboost",
+  "m2_threshold": 0.33240997229916897,
+  "alert_peat_min": null,
+  "m3_targets": [
+    "dc",
+    "gwettop"
+  ],
+  "m3_horizon": 5,
+  "m3_window": 30
+}

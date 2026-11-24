@@ -1,0 +1,7 @@
+﻿,M1
+selected,ensemble
+members,"['mlp', 'catboost']"
+val_macro_f1,0.8809280693931322
+test_macro_f1,0.8583119607173618
+baseline_persistence_val,0.8556226007224141
+baseline_persistence_test,0.8429013850767939

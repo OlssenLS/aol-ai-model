@@ -1,0 +1,7 @@
+﻿,val_macro_f1,test_macro_f1
+xgboost,0.8768,0.8577
+catboost,0.8581,0.8104
+persistence,0.8556,0.8429
+logreg,0.8498,0.8367
+lightgbm,0.8413,0.822
+mlp,0.8382,0.8352

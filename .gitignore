@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data besar: unduhan mentah dan hasil olahan (bisa dibangun ulang dengan scripts/)
+data/raw/
+data/processed/
+
+# Log dan rahasia lokal
+*.log
+.env
+
+# Log training CatBoost (dibuat otomatis saat training)
+catboost_info/
+
+# Pengaturan editor dan file sistem
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

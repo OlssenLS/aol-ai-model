@@ -1,0 +1,8 @@
+﻿,val_pr_auc,test_pr_auc,val_brier
+climatology,0.6378,0.309,0.1033
+catboost,0.6297,0.3623,0.1665
+ensemble,0.6281,0.3618,0.1643
+xgboost,0.6204,0.3562,0.1634
+mlp,0.6147,0.3451,0.1745
+logreg,0.6033,0.3082,0.1884
+lightgbm,0.5879,0.3094,0.127

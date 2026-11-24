@@ -1,0 +1,5 @@
+﻿,PR-AUC,ROC-AUC,Brier,akurasi,balanced accuracy,precision,recall,F1,alert rate
+Klimatologi (baseline),0.309,0.797,0.0905,,,,,,
+Logistic regression,0.3082,0.7646,0.1583,,,,,,
+catboost mentah,0.3623,0.8018,0.1438,,,,,,
+"catboost kalibrasi, threshold alert",0.3548,0.8014,0.0807,0.8751,0.6471,0.3917,0.359,0.3746,0.0955
