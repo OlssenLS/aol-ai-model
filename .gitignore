@@ -27,3 +27,10 @@ catboost_info/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Prediksi dan data operasional (dibangun ulang oleh scripts/batch_predict.py dan scripts/update_live.py)
+data/predictions/
+data/live/
+
+# Langganan notifikasi Telegram (berisi chat ID pribadi) dan log pengiriman
+data/notify/

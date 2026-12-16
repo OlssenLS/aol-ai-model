@@ -23,9 +23,53 @@ Dokumentasi interaktif: `http://localhost:8000/docs`
 
 | Method | Path | Fungsi |
 |---|---|---|
-| GET | `/health` | Status server dan model |
+| GET | `/health` | Status server, model, dan kesegaran data |
 | GET | `/api/v1/model/info` | Metrik, threshold, aturan alert, dan caveat |
 | POST | `/api/v1/predict` | Prediksi M1, M2, dan M3 untuk daftar sel |
+| GET | `/api/v1/meta` | Rentang tanggal, umur data, `stale`, threshold, daftar provinsi |
+| GET | `/api/v1/risk?date=` | Layer peta: 223 sel untuk satu tanggal (kelas, p, alert, DC, prakiraan DC 5 hari) |
+| GET | `/api/v1/cells/{cell_id}?date=` | Detail sel: peluang kelas, rekomendasi, 5 pendorong SHAP, prakiraan M3, tren 60 hari, verifikasi hotspot |
+| GET | `/api/v1/alerts?date=&days=&province=&min_level=` | Episode peringatan (hari alert berjarak ≤3 hari digabung) |
+| GET | `/api/v1/regions/summary?date=&top=` | Ringkasan per provinsi dan peringkat area (kota terdekat) |
+| GET | `/api/v1/hotspots?start=&end=` | Titik hotspot FIRMS aktual (maks 31 hari) |
+| GET | `/api/v1/export?date=&format=csv\|geojson` | Unduh layer risiko satu tanggal |
+| GET | `/api/v1/scenario?date=&days=&rain=&temp=&rh=&wind=&oni=` | Simulasi what-if: M1 dan M2 dijalankan pada cuaca yang diubah (1 sampai 14 hari) |
+| GET | `/api/v1/timeline?end=&days=` | Bingkai harian untuk pemutar time-lapse (p, kelas, alert, DC, hotspot aktual) |
+| GET | `/api/v1/verification?end=&days=&province=` | Rapor akurasi: peringatan dalam jendela dicocokkan dengan hotspot yang benar terjadi |
+| GET | `/api/v1/patrol/bases` | Daftar kota yang bisa dipilih sebagai pos patroli |
+| GET | `/api/v1/patrol?date=&teams=&stops=&...` | Rencana patroli: sel prioritas dibagi per regu dan diurutkan rutenya |
+| POST | `/api/v1/area` | Ringkasan area sendiri. Body `{geometry, date, days}`; geometry berupa GeoJSON Polygon/MultiPolygon/Feature(Collection). Error 400 berisi `{code, msg}` |
+| GET | `/api/v1/analog?date=&province=&top=&horizon=30\|60\|90` | Tahun analog: tahun lain dengan keadaan kekeringan paling mirip, beserta hotspot sesudahnya |
+| GET | `/api/v1/sitrep?date=&province=` | Data laporan situasi harian (angka kunci, peta, peringatan aktif, provinsi, analog, akurasi 30 hari) |
+| GET | `/api/v1/notify/status?check=` | Mode notifikasi Telegram (live jika token ada), jumlah langganan, run terakhir |
+| GET/POST | `/api/v1/notify/subscriptions` | Daftar / tambah langganan (provinsi, area, tingkat minimum, bahasa). Chat ID disamarkan di respons |
+| DELETE | `/api/v1/notify/subscriptions/{id}` | Hapus langganan |
+| POST | `/api/v1/notify/run` | Kirim peringatan baru. Body `{date, send, sub_id, cell_id}`; `send=false` = dry-run (pratinjau pesan) |
+| POST | `/api/v1/notify/test/{id}` | Kirim pesan uji ke satu langganan |
+| GET | `/api/v1/notify/chats` | Chat yang baru mengirim pesan ke bot (untuk mencari chat ID) |
+| GET | `/api/v1/notify/log` | Riwayat pengiriman |
+
+Endpoint `/api/v1/meta` sampai `/export` membaca `data/predictions/`, yang dibuat oleh `scripts/batch_predict.py` (atau `scripts/update_live.py`). Jika folder itu belum ada, endpoint tersebut mengembalikan 503. `date` berformat `YYYY-MM-DD`. Jika dikosongkan, dipakai tanggal terbaru. Tanggal di luar rentang mengembalikan 404.
+
+Catatan:
+- `risk_level` hanya tiga tingkat tampilan: Rendah, Sedang, Tinggi. High dan Critical digabung menjadi Tinggi.
+- `action_level` adalah kelas M1. Jika alert aktif, nilainya dinaikkan minimal ke Medium.
+- `province`/`town` berasal dari kota terdekat (perkiraan), bukan batas administrasi resmi.
+
+## Notifikasi Telegram
+
+Konfigurasi lewat variabel lingkungan. Jangan tulis token ke file atau repo:
+
+| Variabel | Fungsi |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | Token bot dari @BotFather. Tanpa token, notifikasi berjalan dalam mode dry-run (pesan hanya dipratinjau) |
+| `TELEGRAM_API_BASE` | Alamat Bot API (default `https://api.telegram.org`; dipakai untuk uji dengan server palsu) |
+| `PEATFIRE_NOTIFY_DIR` | Folder penyimpanan langganan dan log (default `data/notify/`, tidak masuk git karena berisi chat ID) |
+| `PEATFIRE_PUBLIC_URL` | Alamat dashboard untuk tautan di pesan (default `http://127.0.0.1:3000`) |
+
+Satu peringatan hanya dikirim sekali per langganan per episode. Episode yang masih berlanjut tidak dikirim ulang. Kirim harian otomatis: `python scripts\notify_daily.py --send` setelah `update_live.py` (tanpa `--send` = dry-run). Kode keluar: 2 jika `--send` tanpa token, 1 jika ada pengiriman yang gagal.
+
+Endpoint `/api/v1/notify/*` tidak memakai autentikasi. Jangan buka ke internet tanpa proxy berautentikasi.
 
 ## Prakiraan BMKG untuk tampilan: `GET /api/v1/bmkg/forecast?adm4=31.71.03.1001`
 

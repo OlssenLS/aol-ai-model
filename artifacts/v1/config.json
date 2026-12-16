@@ -43,7 +43,7 @@
     "Critical"
   ],
   "m1_members": [
-    "mlp",
+    "xgboost",
     "catboost"
   ],
   "m2_model": "catboost",

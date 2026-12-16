@@ -16,8 +16,13 @@ Sumber data:
 ```
 data/raw/            unduhan mentah (POWER, FIRMS, ONI, Peat-ML)
 data/processed/      cell_day.parquet (dibangun oleh scripts/build_dataset.py)
+data/live/           cuaca dan hotspot terbaru (scripts/update_live.py)
+data/predictions/    prediksi siap saji untuk dashboard (scripts/batch_predict.py)
+aol-ai-interface/    dashboard web (Node.js, tanpa dependensi)
 notebooks/           01 EDA, preprocessing, FE  |  02 pemodelan dan evaluasi
-src/peatfire/        ingest, features, fwi, models, infer, bmkg, api
+src/peatfire/        ingest, features, fwi, models, infer, bmkg, api, service, store, regions,
+                     scenario, patrol, area, notify, analog, sitrep
+data/notify/         langganan dan log Telegram (lokal, tidak masuk git)
 artifacts/v1/        model terpilih, kalibrator, config, metrics
 scripts/             unduhan dan pembangunan dataset
 tests/               uji kausalitas, kontrak API, format adm4 BMKG
@@ -51,12 +56,58 @@ python -m jupyter nbconvert --to notebook --execute --inplace notebooks\02_model
 
 Notebook 02 menulis artefak ke `artifacts/v1/` dan memakan sekitar 30 menit di CPU.
 
+Bangun penyimpanan prediksi untuk dashboard (sekitar 10 detik):
+
+```powershell
+python scripts\batch_predict.py       # menulis data\predictions\ (prediksi semua sel x hari)
+```
+
 Jalankan tes dan API:
 
 ```powershell
 python -m pytest -q
 uvicorn peatfire.api:app --app-dir src --host 0.0.0.0 --port 8000
 ```
+
+## Dashboard pengguna
+
+Dashboard ada di `aol-ai-interface/` (peta risiko, detail area, daftar peringatan, halaman model, tentang). Jalankan:
+
+```powershell
+cd aol-ai-interface
+.\start.ps1                           # menyalakan API model lalu dashboard
+```
+
+Buka `http://127.0.0.1:3000`. Konsol uji API mentah tetap ada di `http://127.0.0.1:3000/dev.html`.
+
+Fitur alat kerja (detail dan catatan QC di `docs/TODO_FITUR.md`):
+
+| Fitur | Letak di dashboard |
+|---|---|
+| Simulasi cuaca what-if | Peta, panel samping "Simulasi" |
+| Time-lapse dan prakiraan | Peta, pemutar di bawah peta |
+| Rencana patroli prioritas (CSV, cetak) | Peta, panel samping "Patroli" |
+| Rapor akurasi langsung | Halaman "Akurasi" |
+| Area sendiri (gambar poligon / unggah GeoJSON) | Peta, panel samping "Area saya" |
+| Notifikasi Telegram | Halaman "Peringatan" (butuh `TELEGRAM_BOT_TOKEN`, lihat `docs/API.md`) |
+| Pencari tahun analog | Halaman "Tahun mirip" |
+| Laporan situasi harian (cetak / PDF) | Peta, panel "Ringkasan", tombol "Buat laporan" |
+
+Skrip pendukung: `scripts\notify_daily.py` (kirim notifikasi harian, default dry-run) dan `scripts\eval_analog.py` (uji leave-one-out pencari analog).
+
+## Pembaruan harian (data operasional)
+
+```powershell
+python scripts\update_live.py
+```
+
+Skrip ini:
+1. Mengunduh cuaca NASA POWER terbaru untuk 223 sel (sejak 2026-01-01). Tanpa key, sekitar 2 menit.
+2. Memperbarui ONI.
+3. Menghitung fitur.
+4. Mengunduh hotspot FIRMS (hanya jika `FIRMS_MAP_KEY` ada), lalu menjalankan `batch_predict.py`.
+
+Jalankan sekali sehari (misalnya lewat Task Scheduler), lalu restart API agar data baru terbaca. Jika data lebih tua dari 7 hari, dashboard menampilkan peringatan "data usang".
 
 ## Pembagian data
 

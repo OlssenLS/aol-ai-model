@@ -122,9 +122,10 @@ class Predictor:
         feat["oni"] = feat["oni"].fillna(0.0)
         return feat.sort_values(["cell_id", "date"])
 
-    # ----- models -----
+    # ----- models (public, also used by batch prediction and the dashboard service) -----
 
-    def _m1_proba(self, X):
+    def m1_proba(self, X):
+        """M1 class probabilities (n, 4), averaged over the selected members."""
         parts = []
         for name, model, mean, scale in self.m1_members:
             if name == "mlp":
@@ -134,6 +135,33 @@ class Predictor:
             else:
                 parts.append(model.predict_proba(X))
         return np.mean(parts, axis=0)
+
+    _m1_proba = m1_proba  # old name, kept for callers
+
+    def alert_mask(self, p_hot, peat):
+        """Alert rule from config: M2 probability >= threshold, plus the peat gate only if configured."""
+        alert = np.asarray(p_hot) >= self.threshold
+        if self.alert_peat_min is not None:
+            alert &= np.asarray(peat) >= self.alert_peat_min
+        return alert
+
+    def m2_proba(self, X):
+        """Calibrated hotspot probability for t+1..t+5."""
+        return self.m2_iso.predict(self.m2.predict_proba(X)[:, 1])
+
+    def m3_forecast(self, Xw):
+        """GRU forecast. Xw: (n, M3_WINDOW, n_features) -> (n, M3_HORIZON, 2) with dc and gwettop."""
+        Xw = np.asarray(Xw, dtype=np.float32)
+        Xn = ((Xw.reshape(-1, Xw.shape[-1]) - self.m3_x_mean) / self.m3_x_scale).reshape(Xw.shape).astype(np.float32)
+        with torch.no_grad():
+            return self.m3(torch.tensor(Xn)).numpy() * self.m3_y_std + self.m3_y_mean
+
+    def shap_values(self, X):
+        """SHAP values of the M2 model for each row of X (n, n_features)."""
+        sv = self.explainer.shap_values(pd.DataFrame(X, columns=self.features))
+        if isinstance(sv, list):
+            sv = sv[1]
+        return np.asarray(sv)
 
     def _forecast(self, feat, ids):
         res = {}
@@ -147,10 +175,7 @@ class Predictor:
             meta.append((cell_id, g["date"].iloc[-1]))
         if not Xw:
             return res
-        Xw = np.stack(Xw)
-        Xn = ((Xw.reshape(-1, Xw.shape[-1]) - self.m3_x_mean) / self.m3_x_scale).reshape(Xw.shape).astype(np.float32)
-        with torch.no_grad():
-            pred = self.m3(torch.tensor(Xn)).numpy() * self.m3_y_std + self.m3_y_mean
+        pred = self.m3_forecast(np.stack(Xw))
         for (cell_id, last_date), p in zip(meta, pred):
             res[cell_id] = [
                 {"day": k + 1, "date": (last_date + pd.Timedelta(days=k + 1)).date().isoformat(),
@@ -169,17 +194,13 @@ class Predictor:
         X = last[self.features].to_numpy(dtype=np.float32)
         ids = last.index.tolist()
 
-        m1_proba = self._m1_proba(X)
+        m1_proba = self.m1_proba(X)
         m1_class = m1_proba.argmax(axis=1)
-        p_hot = self.m2_iso.predict(self.m2.predict_proba(X)[:, 1])
+        p_hot = self.m2_proba(X)
         peat = last["peat_frac"].to_numpy()
-        alert = p_hot >= self.threshold
-        if self.alert_peat_min is not None:
-            alert &= peat >= self.alert_peat_min
+        alert = self.alert_mask(p_hot, peat)
 
-        shap_vals = self.explainer.shap_values(pd.DataFrame(X, columns=self.features))
-        if isinstance(shap_vals, list):
-            shap_vals = shap_vals[1]
+        shap_vals = self.shap_values(X)
 
         forecast = self._forecast(feat, ids)
 

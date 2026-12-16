@@ -1,0 +1,224 @@
+cell_id,province,country,match
+lat+0.25_lon109.25,Kalimantan Barat,ID,inside
+lat+0.25_lon109.75,Kalimantan Barat,ID,inside
+lat+0.25_lon110.25,Kalimantan Barat,ID,inside
+lat+0.25_lon110.75,Kalimantan Barat,ID,inside
+lat+0.25_lon111.25,Kalimantan Barat,ID,inside
+lat+0.25_lon111.75,Kalimantan Barat,ID,inside
+lat+0.25_lon112.25,Kalimantan Barat,ID,inside
+lat+0.25_lon112.75,Kalimantan Barat,ID,inside
+lat+0.25_lon113.25,Kalimantan Barat,ID,inside
+lat+0.25_lon113.75,Kalimantan Tengah,ID,inside
+lat+0.25_lon114.25,Kalimantan Tengah,ID,inside
+lat+0.25_lon114.75,Kalimantan Tengah,ID,inside
+lat+0.25_lon115.25,Kalimantan Timur,ID,inside
+lat+0.25_lon115.75,Kalimantan Timur,ID,inside
+lat+0.25_lon116.25,Kalimantan Timur,ID,inside
+lat+0.25_lon116.75,Kalimantan Timur,ID,inside
+lat+0.25_lon117.25,Kalimantan Timur,ID,inside
+lat+0.75_lon108.75,Kalimantan Barat,ID,nearest
+lat+0.75_lon109.25,Kalimantan Barat,ID,inside
+lat+0.75_lon109.75,Kalimantan Barat,ID,inside
+lat+0.75_lon110.25,Kalimantan Barat,ID,inside
+lat+0.75_lon110.75,Kalimantan Barat,ID,inside
+lat+0.75_lon111.25,Kalimantan Barat,ID,inside
+lat+0.75_lon111.75,Kalimantan Barat,ID,inside
+lat+0.75_lon112.25,Kalimantan Barat,ID,inside
+lat+0.75_lon112.75,Kalimantan Barat,ID,inside
+lat+0.75_lon113.25,Kalimantan Barat,ID,inside
+lat+0.75_lon113.75,Kalimantan Barat,ID,inside
+lat+0.75_lon114.25,Kalimantan Timur,ID,inside
+lat+0.75_lon114.75,Kalimantan Timur,ID,inside
+lat+0.75_lon115.25,Kalimantan Timur,ID,inside
+lat+0.75_lon115.75,Kalimantan Timur,ID,inside
+lat+0.75_lon116.25,Kalimantan Timur,ID,inside
+lat+0.75_lon116.75,Kalimantan Timur,ID,inside
+lat+0.75_lon117.25,Kalimantan Timur,ID,inside
+lat+1.25_lon109.25,Kalimantan Barat,ID,inside
+lat+1.25_lon109.75,Kalimantan Barat,ID,inside
+lat+1.25_lon110.25,Sarawak,MY,inside
+lat+1.25_lon110.75,Sarawak,MY,inside
+lat+1.25_lon111.25,Sarawak,MY,inside
+lat+1.25_lon111.75,Sarawak,MY,inside
+lat+1.25_lon112.25,Kalimantan Barat,ID,inside
+lat+1.25_lon112.75,Kalimantan Barat,ID,inside
+lat+1.25_lon113.25,Kalimantan Barat,ID,inside
+lat+1.25_lon113.75,Kalimantan Barat,ID,inside
+lat+1.25_lon114.25,Kalimantan Timur,ID,inside
+lat+1.25_lon114.75,Kalimantan Timur,ID,inside
+lat+1.25_lon115.25,Kalimantan Utara,ID,inside
+lat+1.25_lon115.75,Kalimantan Timur,ID,inside
+lat+1.25_lon116.25,Kalimantan Timur,ID,inside
+lat+1.25_lon116.75,Kalimantan Timur,ID,inside
+lat+1.25_lon117.25,Kalimantan Timur,ID,inside
+lat+1.25_lon117.75,Kalimantan Timur,ID,inside
+lat+1.25_lon118.25,Kalimantan Timur,ID,inside
+lat+1.75_lon109.75,Sarawak,MY,inside
+lat+1.75_lon111.25,Sarawak,MY,inside
+lat+1.75_lon111.75,Sarawak,MY,inside
+lat+1.75_lon112.25,Sarawak,MY,inside
+lat+1.75_lon112.75,Sarawak,MY,inside
+lat+1.75_lon113.25,Sarawak,MY,inside
+lat+1.75_lon113.75,Sarawak,MY,inside
+lat+1.75_lon114.25,Sarawak,MY,inside
+lat+1.75_lon114.75,Kalimantan Utara,ID,inside
+lat+1.75_lon115.25,Kalimantan Utara,ID,inside
+lat+1.75_lon115.75,Kalimantan Utara,ID,inside
+lat+1.75_lon116.25,Kalimantan Timur,ID,inside
+lat+1.75_lon116.75,Kalimantan Timur,ID,inside
+lat+1.75_lon117.25,Kalimantan Timur,ID,inside
+lat+1.75_lon117.75,Kalimantan Timur,ID,inside
+lat+2.25_lon111.25,Sarawak,MY,inside
+lat+2.25_lon111.75,Sarawak,MY,inside
+lat+2.25_lon112.25,Sarawak,MY,inside
+lat+2.25_lon112.75,Sarawak,MY,inside
+lat+2.25_lon113.25,Sarawak,MY,inside
+lat+2.25_lon113.75,Sarawak,MY,inside
+lat+2.25_lon114.25,Sarawak,MY,inside
+lat+2.25_lon114.75,Sarawak,MY,inside
+lat+2.25_lon115.25,Kalimantan Utara,ID,inside
+lat+2.25_lon115.75,Kalimantan Utara,ID,inside
+lat+2.25_lon116.25,Kalimantan Utara,ID,inside
+lat+2.25_lon116.75,Kalimantan Timur,ID,inside
+lat+2.25_lon117.25,Kalimantan Timur,ID,inside
+lat+2.25_lon117.75,Kalimantan Timur,ID,inside
+lat+2.75_lon111.75,Sarawak,MY,inside
+lat+2.75_lon112.25,Sarawak,MY,inside
+lat+2.75_lon112.75,Sarawak,MY,inside
+lat+2.75_lon113.25,Sarawak,MY,inside
+lat+2.75_lon113.75,Sarawak,MY,inside
+lat+2.75_lon114.25,Sarawak,MY,inside
+lat+2.75_lon114.75,Sarawak,MY,inside
+lat+2.75_lon115.25,Kalimantan Utara,ID,inside
+lat+2.75_lon115.75,Kalimantan Utara,ID,inside
+lat+2.75_lon116.25,Kalimantan Utara,ID,inside
+lat+2.75_lon116.75,Kalimantan Utara,ID,inside
+lat+2.75_lon117.25,Kalimantan Utara,ID,inside
+lat+2.75_lon117.75,Kalimantan Utara,ID,inside
+lat+3.25_lon113.25,Sarawak,MY,inside
+lat+3.25_lon113.75,Sarawak,MY,inside
+lat+3.25_lon114.25,Sarawak,MY,inside
+lat+3.25_lon114.75,Sarawak,MY,inside
+lat+3.25_lon115.25,Sarawak,MY,inside
+lat+3.25_lon115.75,Kalimantan Utara,ID,inside
+lat+3.25_lon116.25,Kalimantan Utara,ID,inside
+lat+3.25_lon116.75,Kalimantan Utara,ID,inside
+lat+3.25_lon117.25,Kalimantan Utara,ID,inside
+lat+3.75_lon113.75,Sarawak,MY,inside
+lat+3.75_lon114.25,Sarawak,MY,inside
+lat+3.75_lon114.75,Sarawak,MY,inside
+lat+3.75_lon115.25,Sarawak,MY,inside
+lat+3.75_lon115.75,Kalimantan Utara,ID,inside
+lat+3.75_lon116.25,Kalimantan Utara,ID,inside
+lat+3.75_lon116.75,Kalimantan Utara,ID,inside
+lat+3.75_lon117.25,Kalimantan Utara,ID,inside
+lat+3.75_lon117.75,Kalimantan Utara,ID,inside
+lat+4.25_lon114.25,Sarawak,MY,inside
+lat+4.25_lon114.75,Brunei,BN,inside
+lat+4.25_lon115.25,Sarawak,MY,inside
+lat+4.25_lon115.75,Sabah,MY,inside
+lat+4.25_lon116.25,Kalimantan Utara,ID,inside
+lat+4.25_lon116.75,Kalimantan Utara,ID,inside
+lat+4.25_lon117.25,Kalimantan Utara,ID,inside
+lat+4.25_lon117.75,Sabah,MY,inside
+lat-0.25_lon109.25,Kalimantan Barat,ID,inside
+lat-0.25_lon109.75,Kalimantan Barat,ID,inside
+lat-0.25_lon110.25,Kalimantan Barat,ID,inside
+lat-0.25_lon110.75,Kalimantan Barat,ID,inside
+lat-0.25_lon111.25,Kalimantan Barat,ID,inside
+lat-0.25_lon111.75,Kalimantan Barat,ID,inside
+lat-0.25_lon112.25,Kalimantan Barat,ID,inside
+lat-0.25_lon112.75,Kalimantan Barat,ID,inside
+lat-0.25_lon113.25,Kalimantan Barat,ID,inside
+lat-0.25_lon113.75,Kalimantan Tengah,ID,inside
+lat-0.25_lon114.25,Kalimantan Tengah,ID,inside
+lat-0.25_lon114.75,Kalimantan Tengah,ID,inside
+lat-0.25_lon115.25,Kalimantan Timur,ID,inside
+lat-0.25_lon115.75,Kalimantan Timur,ID,inside
+lat-0.25_lon116.25,Kalimantan Timur,ID,inside
+lat-0.25_lon116.75,Kalimantan Timur,ID,inside
+lat-0.25_lon117.25,Kalimantan Timur,ID,inside
+lat-0.75_lon109.25,Kalimantan Barat,ID,inside
+lat-0.75_lon109.75,Kalimantan Barat,ID,inside
+lat-0.75_lon110.25,Kalimantan Barat,ID,inside
+lat-0.75_lon110.75,Kalimantan Barat,ID,inside
+lat-0.75_lon111.25,Kalimantan Barat,ID,inside
+lat-0.75_lon111.75,Kalimantan Barat,ID,inside
+lat-0.75_lon112.25,Kalimantan Tengah,ID,inside
+lat-0.75_lon112.75,Kalimantan Tengah,ID,inside
+lat-0.75_lon113.25,Kalimantan Tengah,ID,inside
+lat-0.75_lon113.75,Kalimantan Tengah,ID,inside
+lat-0.75_lon114.25,Kalimantan Tengah,ID,inside
+lat-0.75_lon114.75,Kalimantan Tengah,ID,inside
+lat-0.75_lon115.25,Kalimantan Tengah,ID,inside
+lat-0.75_lon115.75,Kalimantan Timur,ID,inside
+lat-0.75_lon116.25,Kalimantan Timur,ID,inside
+lat-0.75_lon116.75,Kalimantan Timur,ID,inside
+lat-0.75_lon117.25,Kalimantan Timur,ID,inside
+lat-1.25_lon110.25,Kalimantan Barat,ID,inside
+lat-1.25_lon110.75,Kalimantan Barat,ID,inside
+lat-1.25_lon111.25,Kalimantan Barat,ID,inside
+lat-1.25_lon111.75,Kalimantan Tengah,ID,inside
+lat-1.25_lon112.25,Kalimantan Tengah,ID,inside
+lat-1.25_lon112.75,Kalimantan Tengah,ID,inside
+lat-1.25_lon113.25,Kalimantan Tengah,ID,inside
+lat-1.25_lon113.75,Kalimantan Tengah,ID,inside
+lat-1.25_lon114.25,Kalimantan Tengah,ID,inside
+lat-1.25_lon114.75,Kalimantan Tengah,ID,inside
+lat-1.25_lon115.25,Kalimantan Tengah,ID,inside
+lat-1.25_lon115.75,Kalimantan Tengah,ID,inside
+lat-1.25_lon116.25,Kalimantan Timur,ID,inside
+lat-1.25_lon116.75,Kalimantan Timur,ID,inside
+lat-1.75_lon110.25,Kalimantan Barat,ID,inside
+lat-1.75_lon110.75,Kalimantan Barat,ID,inside
+lat-1.75_lon111.25,Kalimantan Tengah,ID,inside
+lat-1.75_lon111.75,Kalimantan Tengah,ID,inside
+lat-1.75_lon112.25,Kalimantan Tengah,ID,inside
+lat-1.75_lon112.75,Kalimantan Tengah,ID,inside
+lat-1.75_lon113.25,Kalimantan Tengah,ID,inside
+lat-1.75_lon113.75,Kalimantan Tengah,ID,inside
+lat-1.75_lon114.25,Kalimantan Tengah,ID,inside
+lat-1.75_lon114.75,Kalimantan Tengah,ID,inside
+lat-1.75_lon115.25,Kalimantan Tengah,ID,inside
+lat-1.75_lon115.75,Kalimantan Timur,ID,inside
+lat-1.75_lon116.25,Kalimantan Timur,ID,inside
+lat-2.25_lon110.25,Kalimantan Barat,ID,inside
+lat-2.25_lon110.75,Kalimantan Barat,ID,inside
+lat-2.25_lon111.25,Kalimantan Tengah,ID,inside
+lat-2.25_lon111.75,Kalimantan Tengah,ID,inside
+lat-2.25_lon112.25,Kalimantan Tengah,ID,inside
+lat-2.25_lon112.75,Kalimantan Tengah,ID,inside
+lat-2.25_lon113.25,Kalimantan Tengah,ID,inside
+lat-2.25_lon113.75,Kalimantan Tengah,ID,inside
+lat-2.25_lon114.25,Kalimantan Tengah,ID,inside
+lat-2.25_lon114.75,Kalimantan Tengah,ID,inside
+lat-2.25_lon115.25,Kalimantan Selatan,ID,inside
+lat-2.25_lon115.75,Kalimantan Selatan,ID,inside
+lat-2.25_lon116.25,Kalimantan Timur,ID,inside
+lat-2.25_lon119.25,Sulawesi Barat,ID,inside
+lat-2.75_lon110.25,Kalimantan Barat,ID,inside
+lat-2.75_lon110.75,Kalimantan Barat,ID,inside
+lat-2.75_lon111.25,Kalimantan Tengah,ID,inside
+lat-2.75_lon111.75,Kalimantan Tengah,ID,inside
+lat-2.75_lon112.25,Kalimantan Tengah,ID,inside
+lat-2.75_lon112.75,Kalimantan Tengah,ID,inside
+lat-2.75_lon113.25,Kalimantan Tengah,ID,inside
+lat-2.75_lon113.75,Kalimantan Tengah,ID,inside
+lat-2.75_lon114.25,Kalimantan Tengah,ID,inside
+lat-2.75_lon114.75,Kalimantan Selatan,ID,inside
+lat-2.75_lon115.25,Kalimantan Selatan,ID,inside
+lat-2.75_lon115.75,Kalimantan Selatan,ID,inside
+lat-2.75_lon116.25,Kalimantan Selatan,ID,inside
+lat-2.75_lon119.25,Sulawesi Barat,ID,inside
+lat-3.25_lon112.25,Kalimantan Tengah,ID,inside
+lat-3.25_lon112.75,Kalimantan Tengah,ID,inside
+lat-3.25_lon113.75,Kalimantan Tengah,ID,inside
+lat-3.25_lon114.25,Kalimantan Tengah,ID,inside
+lat-3.25_lon114.75,Kalimantan Selatan,ID,inside
+lat-3.25_lon115.25,Kalimantan Selatan,ID,inside
+lat-3.25_lon115.75,Kalimantan Selatan,ID,inside
+lat-3.25_lon116.25,Kalimantan Selatan,ID,inside
+lat-3.25_lon119.25,Sulawesi Barat,ID,inside
+lat-3.75_lon114.75,Kalimantan Selatan,ID,inside
+lat-3.75_lon115.25,Kalimantan Selatan,ID,inside
+lat-3.75_lon116.25,Kalimantan Selatan,ID,inside

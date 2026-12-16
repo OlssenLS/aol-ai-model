@@ -8,7 +8,7 @@
   "M1": {
     "selected": "ensemble",
     "members": [
-      "mlp",
+      "xgboost",
       "catboost"
     ],
     "val_macro_f1": 0.8809280693931322,
