@@ -28,6 +28,7 @@ Dokumentasi interaktif: `http://localhost:8000/docs`
 | POST | `/api/v1/predict` | Prediksi M1, M2, dan M3 untuk daftar sel |
 | GET | `/api/v1/meta` | Rentang tanggal, umur data, `stale`, threshold, daftar provinsi |
 | GET | `/api/v1/risk?date=` | Layer peta: 223 sel untuk satu tanggal (kelas, p, alert, DC, prakiraan DC 5 hari) |
+| GET | `/api/v1/heatmap?date=` | Layer peta panas untuk website: GeoJSON persegi 0,5° dengan `probability_pct`, warna siap pakai, legenda, dan disclaimer |
 | GET | `/api/v1/cells/{cell_id}?date=` | Detail sel: peluang kelas, rekomendasi, 5 pendorong SHAP, prakiraan M3, tren 60 hari, verifikasi hotspot |
 | GET | `/api/v1/alerts?date=&days=&province=&min_level=` | Episode peringatan (hari alert berjarak ≤3 hari digabung) |
 | GET | `/api/v1/regions/summary?date=&top=` | Ringkasan per provinsi dan peringkat area (kota terdekat) |
@@ -55,6 +56,57 @@ Catatan:
 - `risk_level` hanya tiga tingkat tampilan: Rendah, Sedang, Tinggi. High dan Critical digabung menjadi Tinggi.
 - `action_level` adalah kelas M1. Jika alert aktif, nilainya dinaikkan minimal ke Medium.
 - `province`/`town` berasal dari kota terdekat (perkiraan), bukan batas administrasi resmi.
+
+## Heatmap untuk website: `GET /api/v1/heatmap?date=`
+
+GeoJSON `FeatureCollection`, satu persegi 0,5° per sel. `date` (YYYY-MM-DD) boleh dikosongkan, dipakai tanggal terbaru. Tanggal di luar rentang mengembalikan 404 dan penyimpanan prediksi yang belum dibuat mengembalikan 503, sama seperti `/api/v1/risk`. Respons boleh di-cache browser 5 menit.
+
+Properti tiap fitur (`features[].properties`):
+
+| Field | Arti |
+|---|---|
+| `probability_pct` | Peluang hotspot dalam 1 sampai 5 hari (M2, terkalibrasi), dalam persen. Ini angka persentase yang ditampilkan |
+| `color` | Warna siap pakai. Makin gelap merahnya, makin besar peluangnya |
+| `band` | Nomor pita warna 0 sampai 4, indeks ke `legend` |
+| `intensity` | 0 sampai 1 (`probability_pct` dibagi 55, maksimum 1). Untuk pustaka heatmap berbasis titik seperti leaflet.heat, bersama `lat` dan `lon` |
+| `alert` | `true` jika peluang sama dengan atau di atas threshold alert |
+| `risk_level`, `risk_class`, `action_level`, `dc` | Hasil M1 (kekeringan t+3), sama persis dengan `/api/v1/risk` |
+| `cell_id`, `town`, `province`, `country`, `lat`, `lon`, `peat_frac` | Identitas sel. `town` dan `province` adalah perkiraan kota terdekat, bukan batas administrasi |
+
+Di luar `features`: `date`, `sample` (`train`, `validation`, `test`, atau `live`), `meta` (jumlah sel, hitungan peringatan, persentase tertinggi dan rata-rata, `stale`, `data_age_days`), `legend` (5 pita: batas, warna, label, penanda peringatan), dan `disclaimer` (`id` dan `en`).
+
+Pita warna adalah pilihan tampilan, bukan keluaran model, kecuali satu hal: pita merah dimulai tepat di threshold alert model (sekitar 33%), dan merah tua mulai 55%. Website boleh memakai warna sendiri dari `probability_pct`.
+
+Tampilkan `disclaimer` di halaman. Persentase adalah peluang ada hotspot di dalam sel seluas sekitar 55 km, bukan peluang kebakaran di satu desa. Di data uji 2020 sampai 2025 alert menangkap sekitar 36% kejadian (lihat `/api/v1/model/info`), jadi persentase rendah bukan berarti aman.
+
+Contoh Leaflet lengkap ada di `aol-ai-interface/public/heatmap-demo.html` (terbuka di `/heatmap-demo.html` saat server dijalankan). Intinya:
+
+```js
+const data = await (await fetch("/api/v1/heatmap")).json();
+L.geoJSON(data, {
+  style: f => ({ fillColor: f.properties.color, fillOpacity: 0.7, weight: 0.4, color: "#fff" }),
+  onEachFeature: (f, layer) => layer.bindTooltip(`${f.properties.town}: ${f.properties.probability_pct}%`),
+}).addTo(map);
+```
+
+## Server Python tunggal (tanpa Node)
+
+```powershell
+uvicorn peatfire.server:app --app-dir src --host 0.0.0.0 --port 8000
+```
+
+Satu proses menyajikan API (`/api/v1/*`), dashboard (`/`, dari `aol-ai-interface/public`), dan rute bantu lama milik server Node: `/api/health`, `/api/model/info`, `/api/predict`, `/api/bmkg/forecast`, `/api/test-data/nasa-power`, `/api/test-data/synthetic`. Node tidak diperlukan. `aol-ai-interface/server.js` dan `start.ps1` tetap ada dan tetap bisa dipakai. `uvicorn peatfire.api:app` tetap menjalankan API saja.
+
+| Variabel | Fungsi |
+|---|---|
+| `PEATFIRE_CORS_ORIGINS` | Alamat website yang boleh memanggil API dari browser, dipisah koma. Default hanya `http://127.0.0.1:3000,http://localhost:3000`. Isi alamat website Anda jika berbeda dari alamat API. Dashboard bawaan satu alamat dengan API sehingga tidak butuh ini |
+| `PEATFIRE_WEB_DIR` | Folder file dashboard (default `aol-ai-interface/public`). Jika folder tidak ada, hanya API yang disajikan |
+| `PEATFIRE_ROOT` | Folder yang berisi `data/` (default folder kerja) |
+| `PEATFIRE_ARTIFACTS` | Folder model (default `artifacts/v1`) |
+
+Untuk website publik, jalankan di belakang reverse proxy (nginx, Caddy) dengan HTTPS. Endpoint `/api/v1/notify/*` dan `/api/v1/area` tidak memakai autentikasi (lihat bagian Notifikasi Telegram). Blokir `/api/v1/notify/*` dari luar jika website hanya menampilkan peta.
+
+Data diperbarui dengan `python scripts\update_live.py`, lalu restart server agar data baru terbaca.
 
 ## Notifikasi Telegram
 

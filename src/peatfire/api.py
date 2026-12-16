@@ -127,6 +127,15 @@ def risk(date: Optional[str] = Query(None, description="YYYY-MM-DD; default late
     return svc.risk(parse_date(svc, date))
 
 
+@app.get("/api/v1/heatmap")
+def heatmap(response: Response, date: Optional[str] = Query(None, description="YYYY-MM-DD; default latest")):
+    """Heat-map layer for a website: GeoJSON squares with probability_pct, colour, legend and disclaimer."""
+    svc = data_service()
+    out = svc.heatmap(parse_date(svc, date))
+    response.headers["Cache-Control"] = "public, max-age=300"
+    return out
+
+
 @app.get("/api/v1/cells/{cell_id}")
 def cell_detail(cell_id: str, date: Optional[str] = Query(None)):
     """Detail for one cell: probabilities, drivers, 5-day outlook, trends, recommended action level."""

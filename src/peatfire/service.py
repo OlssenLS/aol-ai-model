@@ -28,6 +28,32 @@ INDICATORS = ["dry_days", "rain_7d", "rain_30d", "rh", "rh_delta_7d", "tmax", "w
               "gwettop", "dc", "dmc", "fwi", "oni", "peat_frac"]
 
 
+# Heat-map display scale. These are display choices, not model output, except that the red band
+# starts exactly at the model's alert threshold. Dark red (>= HEAT_CAP) is the top band.
+HEAT_COLORS = ["#ffffb2", "#fecc5c", "#fd8d3c", "#e31a1c", "#7f0000"]
+HEAT_CAP = 0.55
+HEATMAP_NOTE = {
+    "id": ("Persentase = peluang terdeteksi minimal satu hotspot MODIS di dalam sel 0,5 derajat "
+           "(sekitar 55 km) dalam 1 sampai 5 hari ke depan, hasil model yang sudah dikalibrasi. "
+           "Ini bukan peluang kebakaran di satu desa atau titik, dan bukan jaminan kebakaran terjadi."),
+    "en": ("Percentage = calibrated chance of at least one MODIS hotspot inside the 0.5 degree cell "
+           "(about 55 km) within the next 1 to 5 days. It is not the chance of a fire at a single "
+           "village or point, and not a guarantee that a fire will occur."),
+}
+
+
+def heat_breaks(threshold):
+    """Probability band edges (0..1) for the heat map; the 4th band starts at the alert threshold."""
+    edges = [0.0, 0.10, 0.20, float(threshold), HEAT_CAP, 1.0]
+    if any(b <= a for a, b in zip(edges, edges[1:])):
+        edges = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]  # threshold outside the usual range: even bands
+    return edges
+
+
+def heat_band(p, edges):
+    """Band index 0..4 for a probability."""
+    return int(np.digitize(float(p), edges[1:-1], right=False))
+
 class DataNotReady(Exception):
     """Raised when scripts/batch_predict.py has not produced the prediction store yet."""
 
@@ -239,6 +265,63 @@ class DataService:
         counts = {lvl: sum(1 for c in cells if c["risk_level"] == lvl) for lvl in ("Rendah", "Sedang", "Tinggi")}
         counts["alert"] = sum(1 for c in cells if c["alert"])
         return {"date": d.date().isoformat(), "sample": self._sample_note(d), "counts": counts, "cells": cells}
+
+    def heatmap(self, d):
+        """GeoJSON heat-map layer for one day (for websites).
+
+        One 0.5 degree square per cell with the M2 hotspot probability in percent and a ready colour.
+        Built from risk(d), so every number matches /api/v1/risk.
+        """
+        r = self.risk(d)
+        thr = float(self.p.threshold)
+        edges = heat_breaks(thr)
+        half = 0.25
+        feats, pcts = [], []
+        for c in r["cells"]:
+            p = float(c["p_hotspot"])
+            band = heat_band(p, edges)
+            pcts.append(p * 100)
+            lat, lon = c["lat"], c["lon"]
+            ring = [[lon - half, lat - half], [lon + half, lat - half], [lon + half, lat + half],
+                    [lon - half, lat + half], [lon - half, lat - half]]
+            feats.append({
+                "type": "Feature",
+                "geometry": {"type": "Polygon", "coordinates": [ring]},
+                "properties": {
+                    "cell_id": c["cell_id"], "town": c["town"], "province": c["province"],
+                    "country": c["country"], "lat": lat, "lon": lon, "peat_frac": c["peat_frac"],
+                    "probability_pct": round(p * 100, 1),
+                    "intensity": round(min(p / HEAT_CAP, 1.0), 3),
+                    "band": band, "color": HEAT_COLORS[band],
+                    "risk_level": c["risk_level"], "risk_class": c["risk_class"],
+                    "alert": c["alert"], "action_level": c["action_level"], "dc": c["dc"],
+                },
+            })
+        legend = []
+        for i, (lo, hi) in enumerate(zip(edges, edges[1:])):
+            legend.append({"band": i, "min_pct": round(lo * 100, 1), "max_pct": round(hi * 100, 1),
+                           "color": HEAT_COLORS[i], "label": f"{lo * 100:.0f}-{hi * 100:.0f}%",
+                           "alert": lo >= thr - 1e-9})
+        info = self.info()
+        return {
+            "type": "FeatureCollection",
+            "date": r["date"],
+            "sample": r["sample"],
+            "meta": {
+                "cells": len(feats),
+                "counts": r["counts"],
+                "alert_threshold_pct": round(thr * 100, 1),
+                "max_probability_pct": round(max(pcts), 1) if pcts else None,
+                "mean_probability_pct": round(sum(pcts) / len(pcts), 1) if pcts else None,
+                "data_age_days": info["data_age_days"],
+                "stale": info["stale"],
+                "model_version": info["model_version"],
+                "grid_deg": 0.5,
+            },
+            "legend": legend,
+            "disclaimer": HEATMAP_NOTE,
+            "features": feats,
+        }
 
     def cell(self, cell_id, d):
         if cell_id not in self.cells.index:

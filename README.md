@@ -95,6 +95,16 @@ Fitur alat kerja (detail dan catatan QC di `docs/TODO_FITUR.md`):
 
 Skrip pendukung: `scripts\notify_daily.py` (kirim notifikasi harian, default dry-run) dan `scripts\eval_analog.py` (uji leave-one-out pencari analog).
 
+## Server Python tunggal (tanpa Node)
+
+Satu perintah menyajikan API, dashboard, dan layer peta panas untuk website:
+
+```powershell
+uvicorn peatfire.server:app --app-dir src --host 0.0.0.0 --port 8000
+```
+
+Buka `http://127.0.0.1:8000` (dashboard), `http://127.0.0.1:8000/heatmap-demo.html` (contoh peta panas), atau `http://127.0.0.1:8000/docs` (dokumentasi API). Layer peta panas untuk frontend: `GET /api/v1/heatmap` (persentase, warna, legenda). Detail dan variabel lingkungan ada di `docs/API.md`. Server Node di `aol-ai-interface/` tetap bisa dipakai.
+
 ## Pembaruan harian (data operasional)
 
 ```powershell
