@@ -3,41 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>Test Model Peat Fire</title>
   <style>
-    body { font-family: system-ui, "Segoe UI", Arial, sans-serif; margin: 0; padding: 16px; background: #f4f6f8; color: #1c2430; }
-    header, section { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    h1 { font-size: 20px; margin: 0 0 6px; }
+    :root { --bg: #f6f5f1; --panel: #ffffff; --surface: #efeee9; --ink: #18201c; --muted: #525e58; --line: #dcdfd8; --brand: #184a37; --brand-hover: #12392a; --bad: #a50026; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; margin: 0; padding: 18px; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+    a[href], button, summary, select, label[for] { cursor: pointer; }
+    :disabled { cursor: not-allowed; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    header, section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; max-width: 1120px; margin-left: auto; margin-right: auto; }
+    header { border-top: 4px solid var(--brand); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { font-size: clamp(18px, 2.5vw, 22px); margin: 0 0 4px; }
     h2 { font-size: 16px; margin: 0 0 12px; }
     h3 { font-size: 15px; margin: 0 0 6px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-    label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; }
-    input, select, textarea { padding: 6px 8px; border: 1px solid #b9c2cd; border-radius: 6px; font: inherit; background: #fff; }
-    textarea { width: 100%; font-family: Consolas, monospace; font-size: 12px; box-sizing: border-box; }
-    button { padding: 8px 12px; border: 0; border-radius: 6px; background: #1f5eff; color: #fff; cursor: pointer; font: inherit; }
-    button:disabled { opacity: .5; cursor: wait; }
+    label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; color: var(--muted); }
+    input, select, textarea { padding: 7px 9px; min-height: 36px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel); color: var(--ink); }
+    textarea { width: 100%; font-family: Consolas, monospace; font-size: 12px; min-height: 180px; }
+    button { min-height: 36px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; }
+    button:hover:not(:disabled) { background: var(--brand-hover); }
+    button:disabled { opacity: .5; }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
-    .muted { color: #5b6573; font-size: 13px; }
-    .status { white-space: pre-line; font-size: 13px; color: #33404f; margin: 8px 0 0; min-height: 1em; }
-    .ok { color: #127a3a; }
-    .bad { color: #b3261e; }
-    pre { background: #f4f6f8; padding: 10px; border-radius: 6px; overflow: auto; font-size: 12px; max-height: 360px; }
-    table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; display: block; overflow-x: auto; }
-    th, td { border: 1px solid #d9dee5; padding: 4px 6px; text-align: left; white-space: nowrap; }
-    th { background: #f4f6f8; }
-    .card { border: 1px solid #d9dee5; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; background: #e6e9ee; font-size: 12px; }
-    .badge.alert { background: #b3261e; color: #fff; }
-    .warn { color: #8a5a00; font-size: 13px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .status { white-space: pre-line; font-size: 13px; color: var(--ink); margin: 8px 0 0; min-height: 1em; }
+    .ok { color: var(--brand); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    pre { background: var(--surface); padding: 10px; border-radius: 6px; overflow: auto; font-size: 12px; max-height: 360px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
+    th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; white-space: nowrap; }
+    th { background: var(--surface); color: var(--muted); }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface); font-size: 12px; font-weight: 600; }
+    .badge.alert { background: var(--bad); color: #fff; }
+    .warn { color: #8a4f00; font-size: 13px; font-weight: 600; }
     details { margin-top: 10px; }
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      button, input, select { min-height: 44px; }
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>Peat Fire Early Warning: Test Console</h1>
-  <div id="health" class="muted">Memeriksa koneksi...</div>
+  <div>
+    <h1>Peat Fire Early Warning: Test Console</h1>
+    <div id="health" class="muted">Memeriksa koneksi...</div>
+  </div>
+  <a href="/">Kembali ke Dashboard</a>
 </header>
+<main>
 
 <section>
   <h2>1. Status model</h2>
@@ -120,6 +136,7 @@
   <div id="bmkg-status" class="status"></div>
   <div id="bmkg-out"></div>
 </section>
+</main>
 
 <script>
   // Koordinat perkiraan untuk preset. Periksa lagi sebelum dipakai untuk data serius.

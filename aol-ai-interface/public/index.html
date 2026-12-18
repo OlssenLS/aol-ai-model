@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#184a37">
+  <link rel="icon" href="data:,">
   <title>SiagaGambut: Peringatan Dini Kebakaran Gambut Kalimantan</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Langsung ke konten</a>
   <header class="app-header">
     <div class="brand">
-      <span class="brand-name" data-i18n="app.short">SiagaGambut</span>
+      <h1 class="brand-name" data-i18n="app.short">SiagaGambut</h1>
       <span class="brand-sub" data-i18n="app.title">Peringatan Dini Kebakaran Gambut Kalimantan</span>
     </div>
     <nav class="tabs" aria-label="main">
@@ -36,7 +39,7 @@
 
   <div class="banners" id="banners"></div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="view" id="view-peta">
       <div class="map-wrap">
         <div id="map" role="application" aria-label="map"></div>

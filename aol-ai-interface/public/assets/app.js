@@ -686,7 +686,8 @@
     const head = h("div", { style: "display:flex;align-items:center;gap:8px" },
       h("h4", { style: "margin:0" }, t("layer.title")),
       h("button", {
-        class: "btn ctl-toggle", type: "button", style: "margin-left:auto;height:28px;padding:0 10px",
+        class: "btn ctl-toggle", type: "button",
+        "aria-expanded": String(S.ctlExpanded),
         onclick: () => { S.ctlExpanded = !S.ctlExpanded; renderMapCtl(); },
       }, S.ctlExpanded ? "–" : "+"));
     const body = h("div", { class: "ctl-body" });
@@ -762,7 +763,7 @@
     box.appendChild(h("h4", null, t("legend.title")));
     const row = (color, label, cls) => h("div", { class: "row" },
       h("span", { class: `swatch ${cls || ""}`, style: color ? `background:${color}` : null }), label);
-    if (simOn()) box.appendChild(h("div", { class: "small", style: "font-weight:700;color:#7b2cbf;margin-bottom:4px" }, t("sim.legendFlag")));
+    if (simOn()) box.appendChild(h("div", { class: "small sim-legend-flag" }, t("sim.legendFlag")));
     if (S.layer === "delta") {
       const labels = ["≤ −20", "−20 … −5", "± 5", "+5 … +20", "≥ +20"].map((x) => `${x} ${t("sim.points")}`);
       labels.forEach((l, i) => box.appendChild(row(DELTA_COLORS[i], l, "circle")));
@@ -834,12 +835,13 @@
     const rank = h("ol", { class: "rank" });
     const areas = S.regions ? S.regions.top_areas : [];
     areas.forEach((a, i) => {
-      rank.appendChild(h("li", { onclick: () => openTown(a.town), title: placeName(a) },
-        h("span", { class: "idx" }, i + 1),
-        h("div", null,
-          h("div", { class: "name" }, a.town),
-          h("div", { class: "meta" }, `${a.province} · ${t("rank.cells", { n: a.cells })}${a.alerts ? ` · ${t("rank.alerts", { n: a.alerts })}` : ""}`)),
-        h("span", { class: "p", style: `color:${a.p_max >= S.meta.alert_threshold ? "#a50026" : "inherit"}` }, pct(a.p_max))));
+      rank.appendChild(h("li", null,
+        h("button", { class: "row-btn", type: "button", onclick: () => openTown(a.town), title: placeName(a) },
+          h("span", { class: "idx" }, i + 1),
+          h("div", null,
+            h("div", { class: "name" }, a.town),
+            h("div", { class: "meta" }, `${a.province} · ${t("rank.cells", { n: a.cells })}${a.alerts ? ` · ${t("rank.alerts", { n: a.alerts })}` : ""}`)),
+          h("span", { class: "p", style: `color:${a.p_max >= S.meta.alert_threshold ? "#a50026" : "inherit"}` }, pct(a.p_max)))));
     });
     box.appendChild(h("div", { class: "card" },
       h("h3", null, t("rank.title")),
@@ -1133,11 +1135,12 @@
 
     const top = r.cells.filter((c) => c.dp >= 0.05).sort((x, y) => y.dp - x.dp).slice(0, 8);
     const list = h("ol", { class: "rank" });
-    top.forEach((c, i) => list.appendChild(h("li", { onclick: () => openCell(c.cell_id, { pan: true }), title: placeName(c) },
-      h("span", { class: "idx" }, i + 1),
-      h("div", null, h("div", { class: "name" }, c.town), h("div", { class: "meta" },
-        `${c.province} · ${pct(c.base.p_hotspot)} → ${pct(c.scen.p_hotspot)}${c.scen.alert && !c.base.alert ? ` · ${t("sim.tipNewAlert")}` : ""}`)),
-      h("span", { class: "p", style: "color:#b2182b" }, `+${Math.round(c.dp * 100)}`))));
+    top.forEach((c, i) => list.appendChild(h("li", null,
+      h("button", { class: "row-btn", type: "button", onclick: () => openCell(c.cell_id, { pan: true }), title: placeName(c) },
+        h("span", { class: "idx" }, i + 1),
+        h("div", null, h("div", { class: "name" }, c.town), h("div", { class: "meta" },
+          `${c.province} · ${pct(c.base.p_hotspot)} → ${pct(c.scen.p_hotspot)}${c.scen.alert && !c.base.alert ? ` · ${t("sim.tipNewAlert")}` : ""}`)),
+        h("span", { class: "p", style: "color:#b2182b" }, `+${Math.round(c.dp * 100)}`)))));
     box.appendChild(h("div", { class: "card" },
       h("h3", null, t("sim.top")),
       top.length ? list : h("div", { class: "muted" }, t("sim.topNone"))));
@@ -1200,8 +1203,8 @@
         data: {
           labels: r.dates.map((d) => fmtShort(d)),
           datasets: [
-            { label: `${t("chart.p")} (${t("sim.colBase")})`, data: c.series.p_base, borderColor: "#7b2cbf", borderDash: [5, 4], pointRadius: 0, borderWidth: 1.4, yAxisID: "y1" },
-            { label: `${t("chart.p")} (${t("sim.colScen")})`, data: c.series.p_scen, borderColor: "#7b2cbf", pointRadius: 0, borderWidth: 2.2, yAxisID: "y1" },
+            { label: `${t("chart.p")} (${t("sim.colBase")})`, data: c.series.p_base, borderColor: "#184a37", borderDash: [5, 4], pointRadius: 0, borderWidth: 1.4, yAxisID: "y1" },
+            { label: `${t("chart.p")} (${t("sim.colScen")})`, data: c.series.p_scen, borderColor: "#184a37", pointRadius: 0, borderWidth: 2.2, yAxisID: "y1" },
             { label: `DC (${t("sim.colBase")})`, data: c.series.dc_base, borderColor: "#f46d43", borderDash: [5, 4], pointRadius: 0, borderWidth: 1.4, yAxisID: "y" },
             { label: `DC (${t("sim.colScen")})`, data: c.series.dc_scen, borderColor: "#f46d43", pointRadius: 0, borderWidth: 2.2, yAxisID: "y" },
           ],
@@ -1417,12 +1420,13 @@
       const col = teamColor(tm.team);
       const list = h("ol", { class: "rank stops" });
       for (const s of tm.stops) {
-        list.appendChild(h("li", { onclick: () => openCell(s.cell_id, { pan: true }), title: placeName(s) },
-          h("span", { class: "idx stop-no", style: `border-color:${col}` }, s.order),
-          h("div", null,
-            h("div", { class: "name" }, s.town, s.alert ? h("span", { class: "pill active", style: "margin-left:6px" }, t("patrol.alert")) : null),
-            h("div", { class: "meta" }, `${s.province} · ${t("drawer.peat", { pct: fmtNum(s.peat_frac, 0) })} · +${fmtNum(s.leg_km, 0)} km`)),
-          h("span", { class: "p", style: `color:${s.p_hotspot >= S.meta.alert_threshold ? "#a50026" : "inherit"}` }, pct(s.p_hotspot))));
+        list.appendChild(h("li", null,
+          h("button", { class: "row-btn", type: "button", onclick: () => openCell(s.cell_id, { pan: true }), title: placeName(s) },
+            h("span", { class: "idx stop-no", style: `border-color:${col}` }, s.order),
+            h("div", null,
+              h("div", { class: "name" }, s.town, s.alert ? h("span", { class: "pill active", style: "margin-left:6px" }, t("patrol.alert")) : null),
+              h("div", { class: "meta" }, `${s.province} · ${t("drawer.peat", { pct: fmtNum(s.peat_frac, 0) })} · +${fmtNum(s.leg_km, 0)} km`)),
+            h("span", { class: "p", style: `color:${s.p_hotspot >= S.meta.alert_threshold ? "#a50026" : "inherit"}` }, pct(s.p_hotspot)))));
       }
       const url = gmapsRoute(tm);
       box.appendChild(h("div", { class: "card team-card", style: `border-left:5px solid ${col}` },
@@ -1430,7 +1434,7 @@
           h("h3", { style: "margin:0" }, t("patrol.team", { n: tm.team })),
           h("span", { class: "muted small" }, `${t("patrol.post")} ${tm.base.town}${tm.base.auto ? ` (${t("patrol.autoShort")})` : ""} · ${fmtNum(tm.total_km, 0)} km`)),
         tm.stops.length ? list : h("div", { class: "muted small" }, t("patrol.teamEmpty")),
-        url ? h("a", { class: "btn gmaps", href: url, target: "_blank", rel: "noopener noreferrer", style: "height:28px;font-size:12px;margin-top:6px" },
+        url ? h("a", { class: "btn sm gmaps", href: url, target: "_blank", rel: "noopener noreferrer", style: "margin-top:6px" },
           t("patrol.gmaps")) : null));
     }
 
@@ -1893,12 +1897,13 @@
           setTimeout(() => { armed = false; if (del.isConnected) { del.textContent = t("area.delete"); del.classList.remove("danger"); } }, 3000);
         },
       }, t("area.delete"));
-      ul.appendChild(h("li", { class: on ? "on" : "", "data-id": a.id, onclick: () => selectArea(a.id) },
-        h("div", { class: "nm" }, h("b", null, a.name),
-          h("span", { class: "muted small" }, a.km2 ? `${fmtNum(a.km2, a.km2 < 100 ? 1 : 0)} km²` : "")),
+      ul.appendChild(h("li", { class: on ? "on" : "", "data-id": a.id },
+        h("button", { class: "area-sel", type: "button", onclick: () => selectArea(a.id) },
+          h("div", { class: "nm" }, h("b", null, a.name),
+            h("span", { class: "muted small" }, a.km2 ? `${fmtNum(a.km2, a.km2 < 100 ? 1 : 0)} km²` : ""))),
         h("div", { class: "acts" },
           h("button", { class: "btn mini", type: "button", "data-act": "geojson", title: t("area.download"),
-            onclick: (e) => { e.stopPropagation(); downloadAreaGeojson(a); } }, "GeoJSON"),
+            onclick: () => downloadAreaGeojson(a) }, "GeoJSON"),
           del)));
     }
     box.appendChild(ul);
@@ -1958,7 +1963,7 @@
     box.appendChild(h("div", { class: "card" },
       h("div", { class: "team-head" }, h("h3", { style: "margin:0" }, t("area.trend")), winSel),
       h("div", { class: "card-sub" }, t("area.trendSub")),
-      h("div", { class: "small-chart", style: "height:180px" }, cv)));
+      h("div", { class: "chart-box" }, cv)));
 
     if (now && now.dc_forecast) {
       const row = h("div", { class: "area-fc" });
@@ -1973,8 +1978,9 @@
 
     const tbody = h("tbody");
     for (const c of r.cells) {
-      tbody.appendChild(h("tr", { class: "clickable", onclick: () => openCell(c.cell_id, { pan: true }) },
-        h("td", null, h("div", null, c.town), h("div", { class: "muted small" }, c.province)),
+      tbody.appendChild(h("tr", { class: "clickable" },
+        h("td", null, h("button", { class: "tbl-link", type: "button", onclick: () => openCell(c.cell_id, { pan: true }) },
+          h("div", null, c.town), h("div", { class: "muted small" }, c.province))),
         h("td", null, pct(c.share)),
         h("td", { style: c.p_hotspot !== null && c.p_hotspot >= thr ? "color:#a50026;font-weight:700" : null }, pct(c.p_hotspot)),
         h("td", null, c.risk_level ? levelLabel(c.risk_level) : "–", c.alert ? h("span", { class: "pill active", style: "margin-left:4px" }, t("patrol.alert")) : null)));
@@ -2416,15 +2422,44 @@
     S.charts = [];
   }
 
+  let drawerReturnFocus = null;
+  let modalReleaseFocus = null;
+  let modalReturnFocus = null;
+
+  function trapFocus(container, onClose) {
+    const sel = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const list = () => Array.from(container.querySelectorAll(sel));
+    function onKeydown(e) {
+      if (e.key === "Escape") { onClose(); return; }
+      if (e.key !== "Tab") return;
+      const items = list();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    container.addEventListener("keydown", onKeydown);
+    const items = list();
+    if (items.length) items[0].focus();
+    return () => container.removeEventListener("keydown", onKeydown);
+  }
+
   async function openCell(cellId, { pan = false, noHash = false } = {}) {
     if (S.route !== "peta") {
       S.route = "peta";
       showView();
     }
+    const drawer = $("drawer");
+    if (!drawer.contains(document.activeElement)) drawerReturnFocus = document.activeElement;
     S.cellId = cellId;
     if (!noHash) writeHash(false);
     drawHighlight();
-    const drawer = $("drawer");
     drawer.classList.add("open");
     drawer.setAttribute("aria-hidden", "false");
     const entry = rects.get(cellId);
@@ -2436,6 +2471,8 @@
     S.cell = null;
     S.cellError = null;
     renderDrawer();
+    const closeBtn = drawer.querySelector(".close");
+    if (closeBtn) closeBtn.focus();
     try {
       const data = await api(`/cells/${encodeURIComponent(cellId)}?date=${S.date}`);
       if (token !== S.tokens.cell) return;
@@ -2444,7 +2481,12 @@
       if (token !== S.tokens.cell) return;
       S.cellError = err.message;
     }
+    const hadFocus = drawer.contains(document.activeElement);
     renderDrawer();
+    if (hadFocus) {
+      const nextClose = drawer.querySelector(".close");
+      if (nextClose) nextClose.focus();
+    }
   }
 
   function closeDrawer(silent) {
@@ -2457,6 +2499,10 @@
     ++S.tokens.cell;
     drawHighlight();
     if (!silent) writeHash(false);
+    if (drawerReturnFocus && typeof drawerReturnFocus.focus === "function" && drawerReturnFocus.isConnected) {
+      drawerReturnFocus.focus();
+    }
+    drawerReturnFocus = null;
   }
 
   function renderDrawer() {
@@ -2483,15 +2529,14 @@
       h("div", { style: "display:flex;flex-direction:column;gap:6px;margin-left:auto" },
         closeBtn,
         h("button", {
-          class: "btn", type: "button", style: "height:28px;padding:0 8px;font-size:12px",
+          class: "btn sm", type: "button",
           onclick: () => {
             const done = () => toast(t("drawer.copied"));
             if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, () => {});
           },
         }, t("drawer.copy")),
         h("a", {
-          class: "btn gmaps", href: gmapsUrl(c.lat, c.lon), target: "_blank", rel: "noopener noreferrer",
-          style: "height:28px;padding:0 8px;font-size:12px",
+          class: "btn sm gmaps", href: gmapsUrl(c.lat, c.lon), target: "_blank", rel: "noopener noreferrer",
         }, t("drawer.gmaps"))),
     ]);
 
@@ -2779,7 +2824,15 @@
   }
 
   function closeModal() {
+    if (modalReleaseFocus) {
+      modalReleaseFocus();
+      modalReleaseFocus = null;
+    }
     clear($("modalRoot"));
+    if (modalReturnFocus && typeof modalReturnFocus.focus === "function" && modalReturnFocus.isConnected) {
+      modalReturnFocus.focus();
+    }
+    modalReturnFocus = null;
   }
 
   function logSim(a, recipients) {
@@ -2801,7 +2854,9 @@
         h("h3", null, t("notif.title")),
         h("div", { class: `demo-tag ${live ? "live" : ""}` }, live ? t("tg.modalLive") : t("tg.modalDry")),
         body, actions));
+    modalReturnFocus = document.activeElement;
     clear($("modalRoot")).appendChild(bg);
+    modalReleaseFocus = trapFocus(bg.querySelector(".modal"), closeModal);
     let res = [];
     try {
       const r = await apiPost("/notify/run", { date: a.last_date, send: false, cell_id: a.cell_id });
@@ -3192,7 +3247,7 @@
   }
 
   // ---------- analog-year finder (feature 7) ----------
-  const ANALOG_COLORS = ["#7b2cbf", "#1b9e77", "#e6ab02", "#1f78b4", "#d95f02"];
+  const ANALOG_COLORS = ["#184a37", "#2b6cb0", "#c07a00", "#b83b0e", "#525e58"];
   const OUTLOOK_COLOR = { much_above: "#a50026", above: "#f46d43", normal: "#5d6762", below: "#2166ac" };
 
   async function loadAnalog() {
