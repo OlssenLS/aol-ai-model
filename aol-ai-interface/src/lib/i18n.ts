@@ -1,10 +1,11 @@
-// All user-facing text (PRD F-28). Indonesian is the default; English is the toggle.
-// Placeholders use {name} and are filled by t(key, vars) in app.js.
-window.I18N = {
-  id: {
+export type Lang = "id" | "en";
+
+export const I18N: Record<Lang, Record<string, string>> = {
+  "id": {
     "app.title": "Peringatan Dini Kebakaran Gambut Kalimantan",
     "app.short": "SiagaGambut",
     "app.tagline": "Triase risiko kebakaran gambut 1–5 hari ke depan",
+    "nav.skip": "Langsung ke konten",
     "nav.map": "Peta",
     "nav.alerts": "Peringatan",
     "nav.model": "Model",
@@ -545,15 +546,27 @@ window.I18N = {
     "credit.bmkg": "BMKG: batas kelas Drought Code dan prakiraan cuaca.",
     "credit.bound": "geoBoundaries (CC BY 4.0): batas provinsi untuk label wilayah sel.",
     "credit.osm": "Peta dasar: © Esri (World Street Map, World Imagery, Light Gray), © kontributor OpenStreetMap. Tautan lokasi ke Google Maps.",
-    "month.1": "Januari", "month.2": "Februari", "month.3": "Maret", "month.4": "April",
-    "month.5": "Mei", "month.6": "Juni", "month.7": "Juli", "month.8": "Agustus",
-    "month.9": "September", "month.10": "Oktober", "month.11": "November", "month.12": "Desember",
-    "country.ID": "Indonesia", "country.MY": "Malaysia", "country.BN": "Brunei",
+    "month.1": "Januari",
+    "month.2": "Februari",
+    "month.3": "Maret",
+    "month.4": "April",
+    "month.5": "Mei",
+    "month.6": "Juni",
+    "month.7": "Juli",
+    "month.8": "Agustus",
+    "month.9": "September",
+    "month.10": "Oktober",
+    "month.11": "November",
+    "month.12": "Desember",
+    "country.ID": "Indonesia",
+    "country.MY": "Malaysia",
+    "country.BN": "Brunei"
   },
-  en: {
+  "en": {
     "app.title": "Kalimantan Peat Fire Early Warning",
     "app.short": "SiagaGambut",
     "app.tagline": "Peat-fire risk triage for the next 1–5 days",
+    "nav.skip": "Skip to content",
     "nav.map": "Map",
     "nav.alerts": "Alerts",
     "nav.model": "Model",
@@ -1094,9 +1107,31 @@ window.I18N = {
     "credit.bmkg": "BMKG: Drought Code class bins and weather forecasts.",
     "credit.bound": "geoBoundaries (CC BY 4.0): province boundaries for cell region labels.",
     "credit.osm": "Base map: © Esri (World Street Map, World Imagery, Light Gray), © OpenStreetMap contributors. Location links to Google Maps.",
-    "month.1": "January", "month.2": "February", "month.3": "March", "month.4": "April",
-    "month.5": "May", "month.6": "June", "month.7": "July", "month.8": "August",
-    "month.9": "September", "month.10": "October", "month.11": "November", "month.12": "December",
-    "country.ID": "Indonesia", "country.MY": "Malaysia", "country.BN": "Brunei",
-  },
+    "month.1": "January",
+    "month.2": "February",
+    "month.3": "March",
+    "month.4": "April",
+    "month.5": "May",
+    "month.6": "June",
+    "month.7": "July",
+    "month.8": "August",
+    "month.9": "September",
+    "month.10": "October",
+    "month.11": "November",
+    "month.12": "December",
+    "country.ID": "Indonesia",
+    "country.MY": "Malaysia",
+    "country.BN": "Brunei"
+  }
 };
+
+export function translate(lang: Lang, key: string, vars?: Record<string, string | number>): string {
+  const dict = I18N[lang] || I18N.id;
+  let s = dict[key] ?? I18N.id[key] ?? key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      s = s.replaceAll("{" + k + "}", String(v));
+    }
+  }
+  return s;
+}
