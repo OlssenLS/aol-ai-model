@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Contoh peta panas kebakaran gambut</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    html, body, #map { height: 100%; margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #18201c; background: #f6f5f1; }
+    .box { background: #fff; border: 1px solid #dcdfd8; padding: 10px 12px; border-radius: 10px; box-shadow: 0 2px 6px rgba(24,32,28,.1); font-size: 13px; line-height: 1.45; }
+    #info { max-width: 340px; }
+    #info .warn { color: #8f2a06; font-weight: 700; }
+    #info small { color: #525e58; }
+    .legend-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .legend-row i { width: 18px; height: 14px; border: 1px solid rgba(0,0,0,.25); border-radius: 3px; display: inline-block; }
+  </style>
+</head>
+<body>
+<main id="map" aria-label="Peta panas risiko kebakaran gambut"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+// Contoh minimal memakai GET /api/v1/heatmap. Salin ke website Anda.
+// API_BASE kosong = server yang sama. Untuk website di alamat lain, isi alamat API (mis. "https://api.contoh.id")
+// dan daftarkan alamat website itu di variabel lingkungan PEATFIRE_CORS_ORIGINS pada server.
+const API_BASE = "";
+
+const map = L.map("map").setView([-1.6, 113.4], 6);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16,
+  attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+}).addTo(map);
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+function popup(p) {
+  const box = el("div");
+  box.append(el("b", `${p.town}, ${p.province}`), el("br"));
+  box.append(el("span", `Peluang hotspot 1-5 hari: ${p.probability_pct}%`), el("br"));
+  box.append(el("span", `Tingkat risiko kekeringan: ${p.risk_level}`), el("br"));
+  if (p.alert) box.append(el("b", "PERINGATAN AKTIF"), el("br"));
+  box.append(el("small", `${p.cell_id}, gambut ${p.peat_frac}%`));
+  return box;
+}
+
+function addInfo(data) {
+  const info = L.control({ position: "topright" });
+  info.onAdd = () => {
+    const d = el("div", undefined, "box");
+    d.id = "info";
+    d.append(el("b", `Peta risiko kebakaran gambut, ${data.date}`), el("br"));
+    d.append(el("span", `Tertinggi ${data.meta.max_probability_pct}%, rata-rata ${data.meta.mean_probability_pct}%, ` +
+                        `${data.meta.counts.alert} sel peringatan`), el("br"));
+    if (data.meta.stale) d.append(el("span", `Data berumur ${data.meta.data_age_days} hari (usang)`, "warn"), el("br"));
+    d.append(el("small", data.disclaimer.id));
+    return d;
+  };
+  info.addTo(map);
+}
+
+function addLegend(data) {
+  const legend = L.control({ position: "bottomright" });
+  legend.onAdd = () => {
+    const d = el("div", undefined, "box");
+    d.append(el("b", "Peluang hotspot"));
+    for (const b of data.legend) {
+      const row = el("div", undefined, "legend-row");
+      const swatch = el("i");
+      swatch.style.background = b.color;
+      row.append(swatch, el("span", b.label + (b.alert ? " (peringatan)" : "")));
+      d.append(row);
+    }
+    return d;
+  };
+  legend.addTo(map);
+}
+
+fetch(`${API_BASE}/api/v1/heatmap`)
+  .then((r) => (r.ok ? r.json() : r.json().then((e) => Promise.reject(new Error(e.detail || `HTTP ${r.status}`)))))
+  .then((data) => {
+    const layer = L.geoJSON(data, {
+      style: (f) => ({
+        fillColor: f.properties.color,   // makin merah gelap = peluang makin besar
+        fillOpacity: 0.7,
+        color: f.properties.alert ? "#000" : "#fff",
+        weight: f.properties.alert ? 1.5 : 0.4,
+      }),
+      onEachFeature: (f, l) => {
+        l.bindTooltip(`${f.properties.town}: ${f.properties.probability_pct}%`, { sticky: true });
+        l.bindPopup(() => popup(f.properties));
+      },
+    }).addTo(map);
+    map.fitBounds(layer.getBounds());
+    addInfo(data);
+    addLegend(data);
+  })
+  .catch((err) => {
+    const d = el("div", `Gagal memuat peta: ${err.message}`, "box");
+    d.style.cssText = "position:absolute;top:10px;left:50px;z-index:1000";
+    document.body.append(d);
+  });
+</script>
+</body>
+</html>

@@ -6,68 +6,27 @@
   <meta name="theme-color" content="#184a37">
   <link rel="icon" href="data:,">
   <title>SiagaGambut: Peringatan Dini Kebakaran Gambut Kalimantan</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="/assets/app.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pf_theme");
+        var d = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var resolved = t === "dark" || t === "light" ? t : (d ? "dark" : "light");
+        var root = document.documentElement;
+        root.classList.remove("light", "dark");
+        root.classList.add(resolved);
+        root.style.colorScheme = resolved;
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-Dm5kLoPT.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-8z653EPk.js">
+  <link rel="modulepreload" crossorigin href="/assets/chartjs-DCkd664K.js">
+  <link rel="modulepreload" crossorigin href="/assets/leaflet-0kJrIYIb.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-D9WklRnA.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Langsung ke konten</a>
-  <header class="app-header">
-    <div class="brand">
-      <h1 class="brand-name" data-i18n="app.short">SiagaGambut</h1>
-      <span class="brand-sub" data-i18n="app.title">Peringatan Dini Kebakaran Gambut Kalimantan</span>
-    </div>
-    <nav class="tabs" aria-label="main">
-      <a class="tab" href="#/peta" data-route="peta" data-i18n="nav.map">Peta</a>
-      <a class="tab" href="#/peringatan" data-route="peringatan"><span data-i18n="nav.alerts">Peringatan</span><span class="count hidden" id="alertCount"></span></a>
-      <a class="tab" href="#/akurasi" data-route="akurasi" data-i18n="nav.accuracy">Akurasi</a>
-      <a class="tab" href="#/analog" data-route="analog" data-i18n="nav.analog">Tahun mirip</a>
-      <a class="tab" href="#/model" data-route="model" data-i18n="nav.model">Model</a>
-      <a class="tab" href="#/tentang" data-route="tentang" data-i18n="nav.about">Tentang</a>
-    </nav>
-    <div class="header-right">
-      <div class="date-ctl">
-        <button class="icon-btn" id="prevDay" type="button" aria-label="prev">&lsaquo;</button>
-        <input type="date" id="datePick" aria-label="date">
-        <button class="icon-btn" id="nextDay" type="button" aria-label="next">&rsaquo;</button>
-        <button class="hdr-btn" id="latestBtn" type="button" data-i18n="hdr.latest">Terbaru</button>
-      </div>
-      <select class="hdr-select" id="exampleSel" aria-label="examples"></select>
-      <span class="badge-updated" id="updatedBadge"><span class="dot"></span><span id="updatedText"></span></span>
-      <button class="hdr-btn" id="langBtn" type="button">EN</button>
-    </div>
-  </header>
-
-  <div class="banners" id="banners"></div>
-
-  <main id="main-content" tabindex="-1">
-    <section class="view" id="view-peta">
-      <div class="map-wrap">
-        <div id="map" role="application" aria-label="map"></div>
-        <div class="map-ctl" id="mapCtl"></div>
-        <div class="legend" id="legend"></div>
-        <div class="sample-note hidden" id="sampleNote"></div>
-        <div class="player" id="player"></div>
-      </div>
-      <aside class="side" id="side"></aside>
-    </section>
-
-    <section class="view" id="view-peringatan"><div class="page" id="alertsPage"></div></section>
-    <section class="view" id="view-akurasi"><div class="page" id="accPage"></div></section>
-    <section class="view" id="view-analog"><div class="page" id="analogPage"></div></section>
-    <section class="view" id="view-model"><div class="page" id="modelPage"></div></section>
-    <section class="view" id="view-tentang"><div class="page" id="aboutPage"></div></section>
-  </main>
-
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-head" id="drawerHead"></div>
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
-
-  <div id="modalRoot"></div>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="/assets/i18n.js"></script>
-  <script src="/assets/app.js"></script>
+  <div id="root"></div>
 </body>
 </html>

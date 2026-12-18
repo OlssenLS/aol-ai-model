@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Test Model Peat Fire</title>
+  <style>
+    :root { --bg: #f6f5f1; --panel: #ffffff; --surface: #efeee9; --ink: #18201c; --muted: #525e58; --line: #dcdfd8; --brand: #184a37; --brand-hover: #12392a; --bad: #a50026; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; margin: 0; padding: 18px; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+    a[href], button, summary, select, label[for] { cursor: pointer; }
+    :disabled { cursor: not-allowed; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    header, section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; max-width: 1120px; margin-left: auto; margin-right: auto; }
+    header { border-top: 4px solid var(--brand); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { font-size: clamp(18px, 2.5vw, 22px); margin: 0 0 4px; }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    h3 { font-size: 15px; margin: 0 0 6px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    label { display: flex; flex-direction: column; font-size: 13px; gap: 4px; color: var(--muted); }
+    input, select, textarea { padding: 7px 9px; min-height: 36px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel); color: var(--ink); }
+    textarea { width: 100%; font-family: Consolas, monospace; font-size: 12px; min-height: 180px; }
+    button { min-height: 36px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; }
+    button:hover:not(:disabled) { background: var(--brand-hover); }
+    button:disabled { opacity: .5; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 10px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .status { white-space: pre-line; font-size: 13px; color: var(--ink); margin: 8px 0 0; min-height: 1em; }
+    .ok { color: var(--brand); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    pre { background: var(--surface); padding: 10px; border-radius: 6px; overflow: auto; font-size: 12px; max-height: 360px; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; margin: 6px 0; display: block; overflow-x: auto; font-variant-numeric: tabular-nums; }
+    th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; white-space: nowrap; }
+    th { background: var(--surface); color: var(--muted); }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--surface); font-size: 12px; font-weight: 600; }
+    .badge.alert { background: var(--bad); color: #fff; }
+    .warn { color: #8a4f00; font-size: 13px; font-weight: 600; }
+    details { margin-top: 10px; }
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      button, input, select { min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Peat Fire Early Warning: Test Console</h1>
+    <div id="health" class="muted">Memeriksa koneksi...</div>
+  </div>
+  <a href="/">Kembali ke Dashboard</a>
+</header>
+<main>
+
+<section>
+  <h2>1. Status model</h2>
+  <button id="btn-info">Fetch /api/model/info</button>
+  <div id="info-status" class="status"></div>
+  <pre id="info-out" hidden></pre>
+</section>
+
+<section>
+  <h2>2. Data uji (NASA POWER atau synthetic)</h2>
+  <div class="grid">
+    <label>Preset
+      <select id="preset"></select>
+    </label>
+    <label>Lat
+      <input id="lat" type="number" step="0.01">
+    </label>
+    <label>Lon
+      <input id="lon" type="number" step="0.01">
+    </label>
+    <label>Peat %
+      <input id="peat" type="number" min="0" max="100" value="50">
+    </label>
+    <label>Days
+      <input id="days" type="number" min="30" max="400" value="365">
+    </label>
+    <label>End Date
+      <select id="end">
+        <option value="">Today</option>
+        <option value="2023-09-30">2023-09-30 (El Nino)</option>
+        <option value="2019-09-20">2019-09-20 (El Nino)</option>
+      </select>
+    </label>
+  </div>
+  <div class="row">
+    <button id="btn-live">Load Live NASA POWER (1 Cell)</button>
+    <button id="btn-live4">Load All 4 Presets (NASA POWER)</button>
+  </div>
+  <div class="row">
+    <label>Synthetic Scenario
+      <select id="scenario">
+        <option value="normal">normal</option>
+        <option value="dry">dry</option>
+        <option value="wet">wet</option>
+      </select>
+    </label>
+    <button id="btn-syn">Generate Synthetic (1 Cell)</button>
+    <button id="btn-syn4">Generate All 4 Presets (Synthetic)</button>
+  </div>
+  <div id="data-status" class="status"></div>
+  <p class="muted">Peat % di atas dipakai untuk semua preset. Koordinat preset perkiraan kasar, sesuaikan jika perlu.</p>
+</section>
+
+<section>
+  <h2>3. Payload (Step B)</h2>
+  <textarea id="payload" rows="12" placeholder="Isi dari langkah 2, atau tempel JSON sendiri"></textarea>
+  <div class="row">
+    <button id="btn-predict">Run Predict (POST /api/predict)</button>
+  </div>
+  <div id="predict-status" class="status"></div>
+</section>
+
+<section>
+  <h2>4. Hasil prediksi</h2>
+  <div id="results"></div>
+  <details>
+    <summary>JSON mentah</summary>
+    <pre id="raw"></pre>
+  </details>
+</section>
+
+<section>
+  <h2>5. Prakiraan BMKG desa (tampilan saja, bukan input model)</h2>
+  <div class="row">
+    <label>adm4
+      <input id="adm4" value="31.71.03.1001" placeholder="31.71.03.1001">
+    </label>
+    <button id="btn-bmkg">Fetch BMKG Forecast</button>
+  </div>
+  <div id="bmkg-status" class="status"></div>
+  <div id="bmkg-out"></div>
+</section>
+</main>
+
+<script>
+  // Koordinat perkiraan untuk preset. Periksa lagi sebelum dipakai untuk data serius.
+  const PRESETS = [
+    { name: "Palangka Raya", lat: -2.21, lon: 113.92 },
+    { name: "Sampit", lat: -2.53, lon: 112.95 },
+    { name: "Kuala Kapuas", lat: -3.00, lon: 114.38 },
+    { name: "Sintang", lat: -0.07, lon: 111.50 },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+
+  // Membuat elemen DOM dengan teks aman (tidak memakai innerHTML untuk data dari server).
+  function h(tag, attrs = {}, ...kids) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") node.className = v;
+      else node.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) {
+      if (kid === null || kid === undefined) continue;
+      node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return node;
+  }
+
+  function table(headers, rows) {
+    return h("table", {},
+      h("thead", {}, h("tr", {}, headers.map((x) => h("th", {}, x)))),
+      h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, c))))));
+  }
+
+  async function api(path, opts) {
+    const res = await fetch(path, opts);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const detail = data.detail;
+      const msg = data.error
+        || (typeof detail === "string" ? detail : detail ? JSON.stringify(detail) : `HTTP ${res.status}`);
+      const err = new Error(msg);
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  // Menjalankan aksi dengan tombol dinonaktifkan dan status yang jelas.
+  async function run(btn, statusEl, fn) {
+    btn.disabled = true;
+    statusEl.className = "status";
+    statusEl.textContent = "Memproses...";
+    try {
+      await fn();
+    } catch (e) {
+      statusEl.className = "status bad";
+      statusEl.textContent = "Error: " + e.message;
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function setOk(statusEl, text) {
+    statusEl.className = "status ok";
+    statusEl.textContent = text;
+  }
+
+  function showJson(id, obj) {
+    const el = $(id);
+    el.hidden = false;
+    el.textContent = JSON.stringify(obj, null, 2);
+  }
+
+  // ----- status -----
+
+  async function loadHealth() {
+    const out = $("health");
+    try {
+      const d = await api("/api/health");
+      out.className = "ok";
+      out.textContent = `Model API ${d.model_api_url}: model_loaded = ${d.model_api.model_loaded}`;
+    } catch (e) {
+      const m = (e.data && e.data.model_api) || {};
+      out.className = "bad";
+      out.textContent = `Model API tidak terhubung: ${m.detail || e.message}`;
+    }
+  }
+
+  $("btn-info").onclick = () => run($("btn-info"), $("info-status"), async () => {
+    const d = await api("/api/model/info");
+    showJson("info-out", d);
+    setOk($("info-status"), "OK");
+  });
+
+  // ----- data uji -----
+
+  function fillPresetSelect() {
+    const sel = $("preset");
+    PRESETS.forEach((p, i) => sel.append(h("option", { value: String(i) }, p.name)));
+    sel.onchange = () => {
+      const p = PRESETS[Number(sel.value)];
+      $("lat").value = p.lat;
+      $("lon").value = p.lon;
+    };
+    sel.onchange();
+  }
+
+  function currentCell() {
+    return { lat: Number($("lat").value), lon: Number($("lon").value) };
+  }
+
+  function dataParams(p) {
+    const q = new URLSearchParams({
+      lat: String(p.lat),
+      lon: String(p.lon),
+      peat_frac: $("peat").value || "0",
+      days: $("days").value || "365",
+    });
+    if ($("end").value) q.set("end", $("end").value);
+    return q;
+  }
+
+  // scenario null: NASA POWER. Jika ada: synthetic dengan skenario itu.
+  async function fetchCell(p, scenario) {
+    const base = scenario ? "/api/test-data/synthetic" : "/api/test-data/nasa-power";
+    const q = dataParams(p);
+    if (scenario) q.set("scenario", scenario);
+    return api(`${base}?${q.toString()}`);
+  }
+
+  function describe(d) {
+    const hist = d.cell.history;
+    const first = hist[0] ? hist[0].date : "-";
+    const last = hist[hist.length - 1] ? hist[hist.length - 1].date : "-";
+    return `${d.cell.cell_id}: ${hist.length} hari (${first} s.d. ${last}), sumber: ${d.source}`;
+  }
+
+  function setPayload(cells) {
+    $("payload").value = JSON.stringify({ cells }, null, 2);
+  }
+
+  $("btn-live").onclick = () => run($("btn-live"), $("data-status"), async () => {
+    const d = await fetchCell(currentCell(), null);
+    setPayload([d.cell]);
+    setOk($("data-status"), describe(d));
+  });
+
+  $("btn-live4").onclick = () => run($("btn-live4"), $("data-status"), async () => {
+    const ds = await Promise.all(PRESETS.map((p) => fetchCell(p, null)));
+    setPayload(ds.map((d) => d.cell));
+    setOk($("data-status"), ds.map(describe).join("\n"));
+  });
+
+  $("btn-syn").onclick = () => run($("btn-syn"), $("data-status"), async () => {
+    const d = await fetchCell(currentCell(), $("scenario").value);
+    setPayload([d.cell]);
+    setOk($("data-status"), describe(d));
+  });
+
+  $("btn-syn4").onclick = () => run($("btn-syn4"), $("data-status"), async () => {
+    const ds = await Promise.all(PRESETS.map((p) => fetchCell(p, $("scenario").value)));
+    setPayload(ds.map((d) => d.cell));
+    setOk($("data-status"), ds.map(describe).join("\n"));
+  });
+
+  // ----- prediksi -----
+
+  function renderPredictions(data) {
+    const box = $("results");
+    box.replaceChildren();
+    const preds = data.predictions || [];
+    if (preds.length === 0) {
+      box.append(h("p", { class: "muted" }, "Tidak ada prediksi."));
+      return;
+    }
+    for (const p of preds) {
+      const probs = Object.entries(p.risk_probs_t_plus_3 || {});
+      const drivers = p.top_drivers || [];
+      const forecast = p.forecast || [];
+      const warnings = p.warnings || [];
+      box.append(h("div", { class: "card" },
+        h("h3", {}, `${p.cell_id}  (as_of ${p.as_of})`),
+        h("p", {}, `M1 risiko DC t+3: ${p.risk_class_t_plus_3}  ->  tampilan: ${p.risk_level}`),
+        h("p", {}, `M2 p_hotspot_5d: ${p.p_hotspot_5d}   alert: `,
+          h("span", { class: p.alert ? "badge alert" : "badge" }, p.alert ? "ALERT" : "tidak")),
+        h("h3", {}, "Probabilitas kelas M1"),
+        table(["Kelas", "Peluang"], probs.map(([k, v]) => [k, v])),
+        h("h3", {}, "Pendorong utama (SHAP)"),
+        table(["Fitur", "Arah", "SHAP"], drivers.map((d) => [d.feature, d.effect, d.shap])),
+        h("h3", {}, "Forecast M3 (5 hari)"),
+        table(["Hari", "Tanggal", "DC", "gwettop"], forecast.map((f) => [f.day, f.date, f.dc, f.gwettop])),
+        warnings.length ? h("ul", { class: "warn" }, warnings.map((w) => h("li", {}, w))) : null,
+      ));
+    }
+  }
+
+  $("btn-predict").onclick = () => run($("btn-predict"), $("predict-status"), async () => {
+    let body;
+    try {
+      body = JSON.parse($("payload").value);
+    } catch {
+      throw new Error("payload bukan JSON yang valid. Jalankan langkah 2 dulu.");
+    }
+    const d = await api("/api/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    renderPredictions(d);
+    showJson("raw", d);
+    setOk($("predict-status"), `${(d.predictions || []).length} sel diprediksi`);
+  });
+
+  // ----- BMKG (tampilan saja) -----
+
+  function renderBmkg(d) {
+    const box = $("bmkg-out");
+    box.replaceChildren();
+    box.append(h("p", { class: "muted" }, d.attribution || ""));
+    box.append(h("pre", {}, JSON.stringify(d.lokasi, null, 2)));
+    const rows = Array.isArray(d.forecast) ? d.forecast : [];
+    if (rows.length === 0) {
+      box.append(h("p", {}, "Tidak ada data prakiraan."));
+      return;
+    }
+    const cols = Object.keys(rows[0]);
+    const cell = (v) => (v !== null && typeof v === "object" ? JSON.stringify(v) : v);
+    box.append(table(cols, rows.map((r) => cols.map((c) => cell(r[c])))));
+  }
+
+  $("btn-bmkg").onclick = () => run($("btn-bmkg"), $("bmkg-status"), async () => {
+    const adm4 = $("adm4").value.trim();
+    const d = await api(`/api/bmkg/forecast?adm4=${encodeURIComponent(adm4)}`);
+    renderBmkg(d);
+    setOk($("bmkg-status"), `${(d.forecast || []).length} baris prakiraan`);
+  });
+
+  fillPresetSelect();
+  loadHealth();
+</script>
+</body>
+</html>
