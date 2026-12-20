@@ -109,12 +109,12 @@ export function AccuracyPage({
         <CardContent className="flex flex-wrap items-end gap-3 px-4">
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground">{t("acc.until")}</Label>
-            <Input readOnly value={fmtDate(lang, date)} className="w-[150px] text-xs tabular-nums" />
+            <Input readOnly value={fmtDate(lang, date)} className="h-11 w-[150px] text-xs tabular-nums md:h-9" />
           </div>
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground">{t("acc.window")}</Label>
             <Select value={String(days)} onValueChange={(v) => onChangeFilter({ days: Number(v), province })}>
-              <SelectTrigger className="w-[160px] text-xs">
+              <SelectTrigger className="h-11 w-[160px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -132,7 +132,7 @@ export function AccuracyPage({
               value={province || "__all__"}
               onValueChange={(v) => onChangeFilter({ days, province: v === "__all__" ? "" : v })}
             >
-              <SelectTrigger className="w-[180px] text-xs">
+              <SelectTrigger className="h-11 w-[180px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -209,7 +209,7 @@ export function PatrolTab({
                 value={params.province || "__all__"}
                 onValueChange={(val) => onChangeParams({ ...params, province: val === "__all__" ? "" : val })}
               >
-                <SelectTrigger className="w-full text-xs">
+                <SelectTrigger className="h-11 w-full text-xs md:h-9">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="z-[1200]">
@@ -244,7 +244,7 @@ export function PatrolTab({
                           onChangeParams({ ...params, bases: nextBases });
                         }}
                       >
-                        <SelectTrigger aria-label={t("patrol.team", { n: i + 1 })} className="h-8 flex-1 text-xs">
+                        <SelectTrigger size="sm" aria-label={t("patrol.team", { n: i + 1 })} className="h-11 flex-1 text-xs md:h-8">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent className="z-[1200]">
@@ -310,14 +310,14 @@ export function PatrolTab({
                 <b>{fmtNum(result.total_km, 0)} km</b>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
-                <Button type="button" variant="outline" size="sm" onClick={() => downloadCsv(result)}>
+                <Button type="button" variant="outline" className="h-11 md:h-9" onClick={() => downloadCsv(result)}>
                   <Download className="size-3.5" aria-hidden="true" />
                   {t("patrol.csv")}
                 </Button>
                 <Button
                   type="button"
                   variant="outline"
-                  size="sm"
+                  className="h-11 md:h-9"
                   onClick={() => openPatrolPrintWindow(lang, result, () => onToast(t("print.blocked")))}
                 >
                   <Printer className="size-3.5" aria-hidden="true" />
@@ -394,9 +394,9 @@ export function PatrolTab({
                   )}
 
                   {url && (
-                    <Button asChild variant="outline" size="xs">
+                    <Button asChild variant="outline" size="sm" className="h-11 md:h-8">
                       <a href={url} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="size-3" aria-hidden="true" />
+                        <ExternalLink className="size-3.5" aria-hidden="true" />
                         {t("patrol.gmaps")}
                       </a>
                     </Button>

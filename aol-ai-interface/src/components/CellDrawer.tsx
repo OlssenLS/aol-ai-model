@@ -149,19 +149,20 @@ export function CellDrawer({
                   <Button
                     type="button"
                     variant="outline"
-                    size="xs"
+                    size="sm"
+                    className="h-11 md:h-8"
                     onClick={() => {
                       if (navigator.clipboard) {
                         navigator.clipboard.writeText(window.location.href).then(() => onToast(t("drawer.copied")), () => {});
                       }
                     }}
                   >
-                    <Copy className="size-3" aria-hidden="true" />
+                    <Copy className="size-3.5" aria-hidden="true" />
                     {t("drawer.copy")}
                   </Button>
-                  <Button asChild variant="outline" size="xs">
+                  <Button asChild variant="outline" size="sm" className="h-11 md:h-8">
                     <a href={gmapsUrl(cell.lat, cell.lon)} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="size-3" aria-hidden="true" />
+                      <ExternalLink className="size-3.5" aria-hidden="true" />
                       {t("drawer.gmaps")}
                     </a>
                   </Button>

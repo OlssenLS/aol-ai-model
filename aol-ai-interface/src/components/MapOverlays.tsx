@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Pause, Play, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ChevronDown, ChevronUp, Layers, Pause, Play, SlidersHorizontal, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -117,7 +117,42 @@ export function MapOverlays(props: MapOverlaysProps) {
     onGotoFrameDate,
   } = props;
 
-  const [ctlExpanded, setCtlExpanded] = useState(false);
+  const [ctlExpanded, setCtlExpanded] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
+  const [legendOpen, setLegendOpen] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth >= 768 : true
+  );
+
+  // Sync panel visibility when crossing the md breakpoint so narrow viewports stay unobstructed
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) {
+        setCtlExpanded(false);
+        setLegendOpen(false);
+      }
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const toggleCtl = () => {
+    setCtlExpanded((prev) => {
+      const next = !prev;
+      if (next && typeof window !== "undefined" && window.innerWidth < 768) {
+        setLegendOpen(false);
+      }
+      return next;
+    });
+  };
+
+  const openLegend = () => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setCtlExpanded(false);
+    }
+    setLegendOpen(true);
+  };
   const t = (k: string, vars?: Record<string, string | number>) => translate(lang, k, vars);
 
   const simActive = sideMode === "sim" && simResult !== null;
@@ -228,24 +263,30 @@ export function MapOverlays(props: MapOverlaysProps) {
       {/* Map Controls */}
       <Card
         id="mapCtl"
-        className="absolute top-3 left-3 z-[500] w-auto max-w-[calc(100%-24px)] gap-2 p-3 shadow-[var(--hud-shadow)] md:w-[276px]"
+        className="absolute top-3 left-3 z-20 max-h-[calc(100%-6.5rem)] w-auto max-w-[calc(100%-68px)] gap-2 overflow-y-auto p-3 shadow-[var(--hud-shadow)] md:w-[276px]"
       >
         <div className="flex items-center gap-2">
           <h2 className="text-xs font-semibold tracking-tight text-foreground">{t("layer.title")}</h2>
           <Button
             type="button"
-            variant="outline"
-            size="sm"
-            className="ctl-toggle ml-auto min-h-11 min-w-11 px-2.5 md:hidden"
+            variant="ghost"
+            size="icon-sm"
+            className="ctl-toggle ml-auto h-11 w-11 px-2 md:h-8 md:w-8"
             aria-expanded={ctlExpanded}
-            aria-label={t("layer.title")}
-            onClick={() => setCtlExpanded((v) => !v)}
+            aria-label={t("layer.toggle")}
+            title={t("layer.toggle")}
+            onClick={toggleCtl}
           >
-            <SlidersHorizontal className="size-4" aria-hidden="true" />
+            <SlidersHorizontal className="size-4 md:hidden" aria-hidden="true" />
+            {ctlExpanded ? (
+              <ChevronUp className="hidden size-4 md:block" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="hidden size-4 md:block" aria-hidden="true" />
+            )}
           </Button>
         </div>
 
-        <div className={cn("space-y-2.5", ctlExpanded ? "block" : "hidden md:block")}>
+        <div className={cn("space-y-2.5", ctlExpanded ? "block" : "hidden")}>
           <div>
             <div className="mb-1 text-[11px] font-medium text-muted-foreground">{t("base.title")}</div>
             <div className="grid grid-cols-3 gap-1">
@@ -253,10 +294,10 @@ export function MapOverlays(props: MapOverlaysProps) {
                 <Button
                   key={b}
                   type="button"
-                  size="xs"
+                  size="sm"
                   variant={basemap === b ? "default" : "outline"}
                   onClick={() => onBasemapChange(b)}
-                  className="min-h-9 text-xs md:min-h-7"
+                  className="h-11 px-2 text-xs md:h-8"
                 >
                   {t(`base.${b}`)}
                 </Button>
@@ -347,7 +388,7 @@ export function MapOverlays(props: MapOverlaysProps) {
         <div
           id="sampleNote"
           className={cn(
-            "absolute top-3 right-3 z-[500] hidden max-w-[310px] rounded-lg border bg-card px-3 py-2 text-xs shadow-[var(--hud-shadow)] md:block",
+            "absolute top-3 right-14 z-20 hidden max-w-[240px] rounded-lg border bg-card px-3 py-2 text-xs shadow-[var(--hud-shadow)] md:block lg:max-w-[300px]",
             risk.sample === "train" && "border-l-4 border-l-orange-500",
             risk.sample === "validation" && "border-l-4 border-l-amber-500",
             risk.sample === "test" && "border-l-4 border-l-teal-600",
@@ -358,61 +399,93 @@ export function MapOverlays(props: MapOverlaysProps) {
         </div>
       )}
 
-      {/* Legend */}
-      {!tlOpen && (
-        <Card
-          id="legend"
-          className="absolute bottom-14 left-3 z-[500] max-w-[248px] gap-1.5 p-2.5 text-xs shadow-[var(--hud-shadow)] md:bottom-6"
-        >
-          <h3 className="text-xs font-semibold">{t("legend.title")}</h3>
-          {simActive && (
-            <Badge variant="secondary" className="w-fit text-[11px] font-semibold text-primary">
-              {t("sim.legendFlag")}
-            </Badge>
-          )}
-          {effectiveLayer === "delta" ? (
-            ["≤ −20", "−20 … −5", "± 5", "+5 … +20", "≥ +20"].map((lbl, i) => (
-              <LegendRow key={lbl} color={DELTA_COLORS[i]} label={`${lbl} ${t("sim.points")}`} shape="circle" />
-            ))
-          ) : effectiveLayer === "risk" ? (
-            (["Rendah", "Sedang", "Tinggi"] as const).map((lvl) => (
-              <LegendRow key={lvl} color={LEVEL_COLOR[lvl]} label={t(`level.${lvl}`)} shape="circle" />
-            ))
-          ) : effectiveLayer === "prob" ? (
-            ["< 5%", "5–15%", `15–${thrPct}%`, `${thrPct}–60%`, "≥ 60%"].map((lbl, i) => (
-              <LegendRow key={lbl} color={P_COLORS[i]} label={lbl} shape="circle" />
-            ))
-          ) : (
-            <>
-              {CLASSES.map((c, i) => {
-                const ranges = ["< 141", "141–260", "261–350", "≥ 351"];
-                return <LegendRow key={c} color={CLASS_COLOR[c]} label={`${t(`class.${c}`)} (${ranges[i]})`} shape="circle" />;
-              })}
-              <LegendRow color="#9aa3a0" label={t("legend.noData")} shape="circle" />
-            </>
-          )}
-          <LegendRow shape="ring" label={t("legend.alert")} />
-          {showPeat && <LegendRow shape="dashed" label={t("layer.peat")} />}
-          {showHotspots && <LegendRow shape="dot" label={t("layer.hotspots")} />}
-          {sideMode === "area" && areaResult && (
-            <>
-              <LegendRow shape="area" label={t("area.legendArea")} />
-              <LegendRow shape="dot" label={t("area.legendHot", { n: areaResult.hotspots.window_days })} />
-            </>
-          )}
-          <p className="pt-0.5 text-[11px] text-muted-foreground">{t("legend.small")}</p>
-        </Card>
-      )}
-
-      {/* Time-lapse player */}
+      {/* Bottom HUD dock: Legend (collapsible) + Time-lapse trigger, safely above attribution & scale */}
       {!tlOpen ? (
-        <div className="absolute bottom-3 left-1/2 z-[600] -translate-x-1/2 md:bottom-6">
+        <div
+          id="mapBottomDock"
+          className="pointer-events-none absolute right-3 bottom-10 left-3 z-20 flex flex-wrap items-end justify-between gap-2 md:bottom-11"
+        >
+          <div className="pointer-events-auto max-w-full">
+            {legendOpen ? (
+              <Card
+                id="legend"
+                className="max-h-[44dvh] max-w-[248px] gap-1.5 overflow-y-auto p-2.5 text-xs shadow-[var(--hud-shadow)] md:max-h-[60dvh]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold">{t("legend.title")}</h3>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    id="legendHide"
+                    aria-label={t("legend.hide")}
+                    title={t("legend.hide")}
+                    onClick={() => setLegendOpen(false)}
+                    className="h-11 w-11 md:h-8 md:w-8"
+                  >
+                    <ChevronDown className="size-4" aria-hidden="true" />
+                  </Button>
+                </div>
+                {simActive && (
+                  <Badge variant="secondary" className="w-fit text-[11px] font-semibold text-primary">
+                    {t("sim.legendFlag")}
+                  </Badge>
+                )}
+                {effectiveLayer === "delta" ? (
+                  ["≤ −20", "−20 … −5", "± 5", "+5 … +20", "≥ +20"].map((lbl, i) => (
+                    <LegendRow key={lbl} color={DELTA_COLORS[i]} label={`${lbl} ${t("sim.points")}`} shape="circle" />
+                  ))
+                ) : effectiveLayer === "risk" ? (
+                  (["Rendah", "Sedang", "Tinggi"] as const).map((lvl) => (
+                    <LegendRow key={lvl} color={LEVEL_COLOR[lvl]} label={t(`level.${lvl}`)} shape="circle" />
+                  ))
+                ) : effectiveLayer === "prob" ? (
+                  ["< 5%", "5–15%", `15–${thrPct}%`, `${thrPct}–60%`, "≥ 60%"].map((lbl, i) => (
+                    <LegendRow key={lbl} color={P_COLORS[i]} label={lbl} shape="circle" />
+                  ))
+                ) : (
+                  <>
+                    {CLASSES.map((c, i) => {
+                      const ranges = ["< 141", "141–260", "261–350", "≥ 351"];
+                      return <LegendRow key={c} color={CLASS_COLOR[c]} label={`${t(`class.${c}`)} (${ranges[i]})`} shape="circle" />;
+                    })}
+                    <LegendRow color="#9aa3a0" label={t("legend.noData")} shape="circle" />
+                  </>
+                )}
+                <LegendRow shape="ring" label={t("legend.alert")} />
+                {showPeat && <LegendRow shape="dashed" label={t("layer.peat")} />}
+                {showHotspots && <LegendRow shape="dot" label={t("layer.hotspots")} />}
+                {sideMode === "area" && areaResult && (
+                  <>
+                    <LegendRow shape="area" label={t("area.legendArea")} />
+                    <LegendRow shape="dot" label={t("area.legendHot", { n: areaResult.hotspots.window_days })} />
+                  </>
+                )}
+                <p className="pt-0.5 text-[11px] text-muted-foreground">{t("legend.small")}</p>
+              </Card>
+            ) : (
+              <Button
+                type="button"
+                variant="secondary"
+                id="legendToggle"
+                aria-label={t("legend.show")}
+                title={t("legend.show")}
+                onClick={openLegend}
+                className="h-11 border bg-card px-3 text-xs font-semibold shadow-[var(--hud-shadow)] hover:bg-accent md:h-9"
+              >
+                <Layers className="size-3.5" aria-hidden="true" />
+                <span>{t("legend.title")}</span>
+              </Button>
+            )}
+          </div>
+
           <Button
             type="button"
             variant="secondary"
+            id="tlOpen"
             disabled={!risk}
             onClick={onOpenPlayer}
-            className="min-h-11 border bg-card px-4 text-xs font-semibold shadow-[var(--hud-shadow)] hover:bg-accent md:min-h-9"
+            className="pointer-events-auto ml-auto h-11 border bg-card px-3.5 text-xs font-semibold shadow-[var(--hud-shadow)] hover:bg-accent md:mx-auto md:h-9"
           >
             <Play className="size-3.5" aria-hidden="true" />
             <span>{t("tl.open")}</span>
@@ -421,7 +494,7 @@ export function MapOverlays(props: MapOverlaysProps) {
       ) : (
         <Card
           id="player"
-          className="absolute right-2 bottom-2 left-2 z-[600] gap-2 p-3 shadow-[var(--hud-shadow)] md:right-16 md:bottom-6 md:left-3"
+          className="absolute right-2 bottom-10 left-2 z-30 gap-2 p-3 shadow-[var(--hud-shadow)] md:right-3 md:bottom-11 md:left-3"
         >
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -431,7 +504,7 @@ export function MapOverlays(props: MapOverlaysProps) {
               disabled={!tlFrames}
               aria-label={t("tl.play")}
               onClick={onTogglePlay}
-              className="min-h-10 min-w-10 md:min-h-8 md:min-w-8"
+              className="h-11 w-11 md:h-8 md:w-8"
             >
               {tlPlaying ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
             </Button>
@@ -461,9 +534,10 @@ export function MapOverlays(props: MapOverlaysProps) {
                   <Button
                     key={s}
                     type="button"
-                    size="xs"
+                    size="sm"
                     variant={tlSpeed === s ? "default" : "outline"}
                     onClick={() => onChangeSpeed(s)}
+                    className="h-11 min-w-11 px-2.5 text-xs tabular-nums md:h-8 md:min-w-8"
                   >
                     {s}×
                   </Button>
@@ -472,7 +546,7 @@ export function MapOverlays(props: MapOverlaysProps) {
 
               <div className="hidden sm:block">
                 <Select value={String(tlLen)} onValueChange={(v) => onChangeLen(Number(v))}>
-                  <SelectTrigger aria-label={t("tl.window")} className="h-8 w-[96px] text-xs">
+                  <SelectTrigger size="sm" aria-label={t("tl.window")} className="h-11 w-[96px] text-xs md:h-8">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="z-[1200]">
@@ -495,11 +569,11 @@ export function MapOverlays(props: MapOverlaysProps) {
               <Button
                 type="button"
                 variant="outline"
-                size="xs"
+                size="sm"
                 id="tlGoto"
                 disabled={!activeFrame || activeFrame.fc > 0}
                 onClick={() => activeFrame && !activeFrame.fc && onGotoFrameDate(activeFrame.date)}
-                className="min-h-10 px-2.5 md:min-h-8"
+                className="h-11 px-2.5 text-xs md:h-8"
               >
                 {t("tl.goto")}
               </Button>
@@ -511,7 +585,7 @@ export function MapOverlays(props: MapOverlaysProps) {
                 aria-label={t("tl.close")}
                 title={t("tl.close")}
                 onClick={onClosePlayer}
-                className="min-h-10 min-w-10 md:min-h-8 md:min-w-8"
+                className="h-11 w-11 md:h-8 md:w-8"
               >
                 <X className="size-4" aria-hidden="true" />
               </Button>

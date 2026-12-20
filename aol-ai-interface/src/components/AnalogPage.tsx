@@ -188,7 +188,7 @@ export function AnalogPage({
         <CardContent className="flex flex-wrap items-end gap-3 px-4">
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground">{t("hdr.date")}</Label>
-            <Input readOnly value={fmtDate(lang, date)} className="w-[150px] text-xs tabular-nums" />
+            <Input readOnly value={fmtDate(lang, date)} className="h-11 w-[150px] text-xs tabular-nums md:h-9" />
           </div>
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground">{t("alerts.province")}</Label>
@@ -196,7 +196,7 @@ export function AnalogPage({
               value={province || "__all__"}
               onValueChange={(v) => onChangeFilter({ province: v === "__all__" ? "" : v, horizon })}
             >
-              <SelectTrigger className="w-[180px] text-xs">
+              <SelectTrigger className="h-11 w-[180px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -212,7 +212,7 @@ export function AnalogPage({
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground">{t("an.horizon")}</Label>
             <Select value={String(horizon)} onValueChange={(v) => onChangeFilter({ province, horizon: Number(v) })}>
-              <SelectTrigger className="w-[130px] text-xs">
+              <SelectTrigger className="h-11 w-[130px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -381,7 +381,7 @@ export function AnalogPage({
                           {afterVal === null || afterVal === undefined ? t("an.notYet") : fmtNum(afterVal, 0)}
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button type="button" variant="outline" size="xs" onClick={() => onOpenDate(y.date)}>
+                          <Button type="button" variant="outline" size="sm" className="h-11 md:h-8" onClick={() => onOpenDate(y.date)}>
                             {t("an.open")}
                           </Button>
                         </TableCell>

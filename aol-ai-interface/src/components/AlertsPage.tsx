@@ -215,7 +215,7 @@ export function AlertsPage(props: AlertsPageProps) {
               value={String(filter.days)}
               onValueChange={(v) => onChangeFilter({ ...filter, days: Number(v) })}
             >
-              <SelectTrigger className="w-[160px] text-xs">
+              <SelectTrigger className="h-11 w-[160px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -234,7 +234,7 @@ export function AlertsPage(props: AlertsPageProps) {
               value={filter.province || "__all__"}
               onValueChange={(v) => onChangeFilter({ ...filter, province: v === "__all__" ? "" : v })}
             >
-              <SelectTrigger className="w-[180px] text-xs">
+              <SelectTrigger className="h-11 w-[180px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -254,7 +254,7 @@ export function AlertsPage(props: AlertsPageProps) {
               value={filter.min || "__any__"}
               onValueChange={(v) => onChangeFilter({ ...filter, min: v === "__any__" ? "" : v })}
             >
-              <SelectTrigger className="w-[160px] text-xs">
+              <SelectTrigger className="h-11 w-[160px] text-xs md:h-9">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -333,17 +333,18 @@ export function AlertsPage(props: AlertsPageProps) {
                         <Button
                           type="button"
                           variant="outline"
-                          size="xs"
+                          size="sm"
+                          className="h-11 md:h-8"
                           onClick={() => onViewCell(a.cell_id, a.last_date)}
                         >
                           {t("alerts.view")}
                         </Button>
                         <Button
                           type="button"
-                          size="xs"
+                          size="sm"
                           disabled={Boolean(st.sent || st.cooldown || tgs.length)}
                           onClick={() => openNotifyModal(a)}
-                          className="bg-[var(--alert-accent)] text-white hover:bg-[var(--alert-accent-ink)]"
+                          className="h-11 bg-[var(--alert-accent)] text-white hover:bg-[var(--alert-accent-ink)] md:h-8"
                         >
                           {t("alerts.notify")}
                         </Button>
@@ -382,13 +383,14 @@ export function AlertsPage(props: AlertsPageProps) {
               <>
                 {live && (
                   <div className="flex flex-wrap gap-2">
-                    <Button type="button" variant="outline" size="xs" disabled={tgBusy} onClick={() => onReloadTelegram(true)}>
+                    <Button type="button" variant="outline" size="sm" className="h-11 md:h-8" disabled={tgBusy} onClick={() => onReloadTelegram(true)}>
                       {t("tg.check")}
                     </Button>
                     <Button
                       type="button"
                       variant="outline"
-                      size="xs"
+                      size="sm"
+                      className="h-11 md:h-8"
                       disabled={tgBusy}
                       onClick={async () => {
                         const r = await runTgAction(() => apiGet<{ chats: Array<{ chat_id: string; title?: string; type: string }> }>("/notify/chats"));
@@ -406,6 +408,7 @@ export function AlertsPage(props: AlertsPageProps) {
                     <Input
                       id="tgName"
                       maxLength={80}
+                      className="h-11 md:h-9"
                       value={form.name}
                       onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                     />
@@ -415,6 +418,7 @@ export function AlertsPage(props: AlertsPageProps) {
                     <Input
                       id="tgChat"
                       maxLength={40}
+                      className="h-11 md:h-9"
                       placeholder={t("tg.chatPh")}
                       value={form.chat}
                       onChange={(e) => setForm((f) => ({ ...f, chat: e.target.value }))}
@@ -423,7 +427,7 @@ export function AlertsPage(props: AlertsPageProps) {
                   <div className="space-y-1">
                     <Label className="text-xs">{t("tg.scope")}</Label>
                     <Select value={form.scope} onValueChange={(v) => setForm((f) => ({ ...f, scope: v }))}>
-                      <SelectTrigger className="w-full text-xs">
+                      <SelectTrigger className="h-11 w-full text-xs md:h-9">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -453,7 +457,7 @@ export function AlertsPage(props: AlertsPageProps) {
                     <div className="space-y-1">
                       <Label className="text-xs">{t("sub.level")}</Label>
                       <Select value={form.level} onValueChange={(v) => setForm((f) => ({ ...f, level: v as RiskClass }))}>
-                        <SelectTrigger className="w-full text-xs">
+                        <SelectTrigger className="h-11 w-full text-xs md:h-9">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -468,7 +472,7 @@ export function AlertsPage(props: AlertsPageProps) {
                     <div className="space-y-1">
                       <Label className="text-xs">{t("tg.lang")}</Label>
                       <Select value={form.lang} onValueChange={(v) => setForm((f) => ({ ...f, lang: v as "id" | "en" }))}>
-                        <SelectTrigger className="w-full text-xs">
+                        <SelectTrigger className="h-11 w-full text-xs md:h-9">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -481,7 +485,7 @@ export function AlertsPage(props: AlertsPageProps) {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button type="button" size="sm" disabled={tgBusy} onClick={addSub}>
+                  <Button type="button" className="h-11 md:h-9" disabled={tgBusy} onClick={addSub}>
                     {t("sub.add")}
                   </Button>
                   <span className="text-[11px] text-muted-foreground">{t("tg.chatHelp")}</span>
@@ -531,7 +535,8 @@ export function AlertsPage(props: AlertsPageProps) {
                             <Button
                               type="button"
                               variant="outline"
-                              size="xs"
+                              size="sm"
+                              className="h-11 md:h-8"
                               disabled={tgBusy}
                               onClick={() => runTgAction(() => apiPost(`/notify/test/${s.id}`, {}), t("tg.testSent"))}
                             >
@@ -541,7 +546,8 @@ export function AlertsPage(props: AlertsPageProps) {
                           <Button
                             type="button"
                             variant="outline"
-                            size="xs"
+                            size="sm"
+                            className="h-11 md:h-8"
                             disabled={tgBusy}
                             onClick={() => runTgAction(() => apiSend("DELETE", `/notify/subscriptions/${s.id}`))}
                           >
@@ -557,7 +563,7 @@ export function AlertsPage(props: AlertsPageProps) {
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
+                    className="h-11 md:h-9"
                     disabled={tgBusy || !tgState.subs.length}
                     onClick={async () => {
                       const r = await runTgAction(() => apiPost<TgRunResponse>("/notify/run", { date, send: false }));
@@ -569,9 +575,8 @@ export function AlertsPage(props: AlertsPageProps) {
                   {live && (
                     <Button
                       type="button"
-                      size="sm"
                       disabled={tgBusy || !tgState.subs.length}
-                      className="bg-[var(--alert-accent)] text-white hover:bg-[var(--alert-accent-ink)]"
+                      className="h-11 bg-[var(--alert-accent)] text-white hover:bg-[var(--alert-accent-ink)] md:h-9"
                       onClick={async () => {
                         if (!tgArmed) {
                           setTgArmed(true);
@@ -648,7 +653,7 @@ export function AlertsPage(props: AlertsPageProps) {
             <div className="flex items-center justify-between pt-2">
               <span className="font-semibold">{t("log.simTitle")}</span>
               {sentLog.length > 0 && (
-                <Button type="button" variant="outline" size="xs" onClick={onClearSentLog}>
+                <Button type="button" variant="outline" size="sm" className="h-11 md:h-8" onClick={onClearSentLog}>
                   {t("log.clear")}
                 </Button>
               )}
@@ -710,13 +715,14 @@ export function AlertsPage(props: AlertsPageProps) {
           )}
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setNotifyTarget(null)}>
+            <Button type="button" variant="outline" className="h-11 md:h-9" onClick={() => setNotifyTarget(null)}>
               {t("notif.cancel")}
             </Button>
             {notifyTarget && modalRes !== null && (
               live && modalRes.length ? (
                 <Button
                   type="button"
+                  className="h-11 md:h-9"
                   disabled={modalBusy}
                   onClick={async () => {
                     setModalBusy(true);
@@ -741,6 +747,7 @@ export function AlertsPage(props: AlertsPageProps) {
               ) : (
                 <Button
                   type="button"
+                  className="h-11 md:h-9"
                   onClick={() => {
                     onLogSent({
                       key: alertKey(notifyTarget),

@@ -185,26 +185,27 @@ export function AreaTab({
                 placeholder={t("area.name")}
                 aria-label={t("area.name")}
                 onChange={(e) => onChangeDrawName(e.target.value)}
+                className="h-11 md:h-9"
               />
               <div className="flex flex-wrap gap-1.5">
-                <Button type="button" size="sm" disabled={drawingPts.length < 3 || crosses} onClick={onFinishDraw}>
+                <Button type="button" className="h-11 md:h-9" disabled={drawingPts.length < 3 || crosses} onClick={onFinishDraw}>
                   {t("area.finish")}
                 </Button>
-                <Button type="button" size="sm" variant="outline" disabled={!drawingPts.length} onClick={onUndoPoint}>
+                <Button type="button" variant="outline" className="h-11 md:h-9" disabled={!drawingPts.length} onClick={onUndoPoint}>
                   {t("area.undo")}
                 </Button>
-                <Button type="button" size="sm" variant="outline" onClick={onCancelDraw}>
+                <Button type="button" variant="outline" className="h-11 md:h-9" onClick={onCancelDraw}>
                   {t("area.cancel")}
                 </Button>
               </div>
             </div>
           ) : (
             <div className="flex flex-wrap gap-2">
-              <Button type="button" size="sm" onClick={onStartDraw}>
+              <Button type="button" className="h-11 md:h-9" onClick={onStartDraw}>
                 <Pencil className="size-3.5" aria-hidden="true" />
                 {t("area.draw")}
               </Button>
-              <Button asChild variant="outline" size="sm">
+              <Button asChild variant="outline" className="h-11 md:h-9">
                 <label className="cursor-pointer">
                   <Upload className="size-3.5" aria-hidden="true" />
                   {t("area.upload")}
@@ -214,7 +215,7 @@ export function AreaTab({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
+                className="h-11 md:h-9"
                 onClick={() => onAddArea(t("area.exampleName"), AREA_EXAMPLE, "example")}
               >
                 {t("area.example")}
@@ -256,7 +257,8 @@ export function AreaTab({
                     <Button
                       type="button"
                       variant="outline"
-                      size="xs"
+                      size="sm"
+                      className="h-11 md:h-8"
                       title={t("area.download")}
                       onClick={() => downloadAreaGeojson(a)}
                     >
@@ -265,7 +267,8 @@ export function AreaTab({
                     <Button
                       type="button"
                       variant={armed ? "destructive" : "outline"}
-                      size="xs"
+                      size="sm"
+                      className="h-11 md:h-8"
                       title={t("area.delete")}
                       onClick={() => {
                         if (armed) {
@@ -319,7 +322,7 @@ export function AreaTab({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") (e.target as HTMLInputElement).blur();
                 }}
-                className="border-transparent bg-transparent px-1 text-base font-bold hover:border-border focus:border-border focus:bg-background"
+                className="h-11 border-transparent bg-transparent px-1 text-base font-bold hover:border-border focus:border-border focus:bg-background md:h-9"
               />
               <div className="text-xs text-muted-foreground tabular-nums">
                 {t("area.sub", {
@@ -377,11 +380,11 @@ export function AreaTab({
               )}
 
               <div className="flex flex-wrap gap-2">
-                <Button type="button" variant="outline" size="sm" onClick={onFitArea}>
+                <Button type="button" variant="outline" className="h-11 md:h-9" onClick={onFitArea}>
                   <LocateFixed className="size-3.5" aria-hidden="true" />
                   {t("area.fit")}
                 </Button>
-                <Button type="button" variant="outline" size="sm" onClick={() => downloadAreaGeojson(activeArea)}>
+                <Button type="button" variant="outline" className="h-11 md:h-9" onClick={() => downloadAreaGeojson(activeArea)}>
                   <Download className="size-3.5" aria-hidden="true" />
                   {t("area.download")}
                 </Button>
@@ -395,7 +398,7 @@ export function AreaTab({
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-sm">{t("area.trend")}</CardTitle>
                   <Select value={String(days)} onValueChange={(v) => onChangeDays(Number(v))}>
-                    <SelectTrigger className="h-8 w-[96px] text-xs">
+                    <SelectTrigger size="sm" className="h-11 w-[96px] text-xs md:h-8">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="z-[1200]">

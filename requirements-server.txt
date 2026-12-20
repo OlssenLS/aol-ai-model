@@ -1,0 +1,19 @@
+# Runtime-only server dependencies (no Jupyter, matplotlib, seaborn, netCDF4, or CUDA).
+# Install CPU-only PyTorch first (as done in Dockerfile):
+#   pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+catboost==1.2.10
+fastapi==0.165.0
+joblib==1.6.0
+lightgbm==4.7.0
+numpy==2.5.4
+pandas==3.1.0
+pyarrow==26.0.1
+pydantic==2.14.4
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+shap==0.54.1
+uvicorn==0.54.0
+xarray==2026.9.0
+xclim==1.0.0
+xgboost==3.4.1

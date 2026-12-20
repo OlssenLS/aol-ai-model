@@ -17,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { API_BASE, fmtDate, pct, placeName } from "@/lib/api";
+import { exportUrl, fmtDate, pct, placeName } from "@/lib/api";
 import { translate, type Lang } from "@/lib/i18n";
 import { openSitrepWindow } from "@/lib/sitrep";
 import { cn } from "@/lib/utils";
@@ -170,7 +170,7 @@ export function SumTab({
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-2 px-3.5">
           <Select value={srProvince} onValueChange={setSrProvince}>
-            <SelectTrigger aria-label={t("alerts.province")} className="min-w-[140px] flex-1 text-xs">
+            <SelectTrigger aria-label={t("alerts.province")} className="h-11 min-w-[140px] flex-1 text-xs md:h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="z-[1200]">
@@ -185,6 +185,7 @@ export function SumTab({
           <Button
             type="button"
             id="srOpen"
+            className="h-11 md:h-9"
             onClick={() => {
               if (!date) return;
               openSitrepWindow(lang, date, srProvince === "__all__" ? "" : srProvince, () =>
@@ -202,14 +203,14 @@ export function SumTab({
           <CardTitle className="text-sm">{t("export.title")}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-2 px-3.5">
-          <Button asChild variant="outline" size="sm">
-            <a href={`${API_BASE}/export?date=${date || ""}&format=csv`} download={`risk_${date || "latest"}.csv`}>
+          <Button asChild variant="outline" className="h-11 md:h-9">
+            <a href={exportUrl(date, "csv")} download={`risk_${date || "latest"}.csv`}>
               <Download className="size-3.5" aria-hidden="true" />
               {t("export.csv")}
             </a>
           </Button>
-          <Button asChild variant="outline" size="sm">
-            <a href={`${API_BASE}/export?date=${date || ""}&format=geojson`} download={`risk_${date || "latest"}.geojson`}>
+          <Button asChild variant="outline" className="h-11 md:h-9">
+            <a href={exportUrl(date, "geojson")} download={`risk_${date || "latest"}.geojson`}>
               <Download className="size-3.5" aria-hidden="true" />
               {t("export.geojson")}
             </a>

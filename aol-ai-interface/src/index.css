@@ -152,6 +152,48 @@
 .dark .leaflet-container {
   background: #101614;
 }
+.leaflet-control-zoom {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hud-shadow) !important;
+  border-radius: var(--radius-md) !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border-bottom-color: var(--border) !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: var(--accent) !important;
+  color: var(--accent-foreground) !important;
+}
+.leaflet-control-scale-line {
+  background: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border-color: var(--card-foreground) !important;
+  opacity: 0.9;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--card) 86%, transparent) !important;
+  color: var(--muted-foreground) !important;
+  backdrop-filter: blur(4px);
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 4px;
+}
+.leaflet-control-attribution a {
+  color: var(--foreground) !important;
+}
+@media (max-width: 767px) {
+  .leaflet-control-attribution {
+    max-width: calc(100vw - 12px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
 .leaflet-markers-pane path.leaflet-interactive {
   filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.42));
   cursor: pointer;

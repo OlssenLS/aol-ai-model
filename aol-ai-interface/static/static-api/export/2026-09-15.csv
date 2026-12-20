@@ -1,0 +1,224 @@
+date,cell_id,lat,lon,town,province,country,peat_frac,risk_class,risk_level,p_hotspot,alert,action_level,dc,dc_forecast
+2026-09-15,lat+0.25_lon109.25,0.25,109.25,Pontianak,Kalimantan Barat,ID,5.9,Low,Rendah,0.8198,True,Medium,106.6,85.4;84.7;84.5;83.8;82.5
+2026-09-15,lat+0.25_lon109.75,0.25,109.75,Ngabang,Kalimantan Barat,ID,8.3,Low,Rendah,0.7605,True,Medium,87.7,66.8;65.7;64.7;60.8;63.8
+2026-09-15,lat+0.25_lon110.25,0.25,110.25,Ngabang,Kalimantan Barat,ID,1.7,Low,Rendah,0.8198,True,Medium,87.7,66.5;65.5;64.6;60.5;63.3
+2026-09-15,lat+0.25_lon110.75,0.25,110.75,Sanggau,Kalimantan Barat,ID,0.0,Low,Rendah,0.4487,True,Medium,12.8,7.5;6.4;9.4;4.8;9.6
+2026-09-15,lat+0.25_lon111.25,0.25,111.25,Sintang,Kalimantan Barat,ID,22.6,Low,Rendah,0.3255,False,Low,6.1,9.3;9.0;10.6;9.1;13.9
+2026-09-15,lat+0.25_lon111.75,0.25,111.75,Sintang,Kalimantan Barat,ID,7.6,Low,Rendah,0.3561,True,Medium,6.0,10.5;10.9;11.3;11.3;15.7
+2026-09-15,lat+0.25_lon112.25,0.25,112.25,Sintang,Kalimantan Barat,ID,0.3,Medium,Sedang,0.655,True,Medium,132.1,134.8;136.7;133.9;137.3;133.0
+2026-09-15,lat+0.25_lon112.75,0.25,112.75,Putussibau,Kalimantan Barat,ID,3.3,Medium,Sedang,0.5861,True,Medium,132.1,134.8;136.6;133.9;137.3;133.0
+2026-09-15,lat+0.25_lon113.25,0.25,113.25,Putussibau,Kalimantan Barat,ID,0.0,High,Tinggi,0.7605,True,High,279.3,280.3;286.3;288.7;288.5;279.2
+2026-09-15,lat+0.25_lon113.75,0.25,113.75,Puruk Cahu,Kalimantan Tengah,ID,0.0,High,Tinggi,0.5861,True,High,290.8,289.4;295.3;297.6;301.1;293.9
+2026-09-15,lat+0.25_lon114.25,0.25,114.25,Puruk Cahu,Kalimantan Tengah,ID,0.0,Critical,Tinggi,0.7605,True,Critical,380.5,373.3;381.9;381.8;383.5;381.6
+2026-09-15,lat+0.25_lon114.75,0.25,114.75,Puruk Cahu,Kalimantan Tengah,ID,0.0,Critical,Tinggi,0.9718,True,Critical,356.8,357.0;372.0;375.4;378.5;385.8
+2026-09-15,lat+0.25_lon115.25,0.25,115.25,Ujoh Bilang,Kalimantan Timur,ID,0.5,Critical,Tinggi,1.0,True,Critical,356.8,357.0;371.9;375.4;378.5;385.9
+2026-09-15,lat+0.25_lon115.75,0.25,115.75,Sendawar,Kalimantan Timur,ID,0.0,High,Tinggi,1.0,True,High,333.6,336.2;349.8;354.1;355.1;360.0
+2026-09-15,lat+0.25_lon116.25,0.25,116.25,Sendawar,Kalimantan Timur,ID,16.4,High,Tinggi,1.0,True,High,277.7,277.4;287.2;295.8;293.4;295.4
+2026-09-15,lat+0.25_lon116.75,0.25,116.75,Tenggarong,Kalimantan Timur,ID,33.4,High,Tinggi,1.0,True,High,276.1,262.4;272.1;276.2;276.1;276.6
+2026-09-15,lat+0.25_lon117.25,0.25,117.25,Bontang,Kalimantan Timur,ID,0.0,High,Tinggi,1.0,True,High,280.7,273.3;284.4;286.5;284.6;285.9
+2026-09-15,lat+0.75_lon108.75,0.75,108.75,Singkawang,Kalimantan Barat,ID,0.0,Low,Rendah,0.534,True,Medium,118.6,99.0;97.9;96.7;102.2;96.2
+2026-09-15,lat+0.75_lon109.25,0.75,109.25,Bengkayang,Kalimantan Barat,ID,0.0,Low,Rendah,0.4298,True,Medium,10.7,6.4;7.7;10.9;7.3;8.4
+2026-09-15,lat+0.75_lon109.75,0.75,109.75,Bengkayang,Kalimantan Barat,ID,0.0,Low,Rendah,0.4487,True,Medium,13.9,7.5;7.9;11.2;5.5;9.5
+2026-09-15,lat+0.75_lon110.25,0.75,110.25,Ngabang,Kalimantan Barat,ID,0.3,Low,Rendah,0.4502,True,Medium,13.9,7.5;7.9;11.2;5.5;9.5
+2026-09-15,lat+0.75_lon110.75,0.75,110.75,Sanggau,Kalimantan Barat,ID,0.0,Low,Rendah,0.3561,True,Medium,17.0,14.7;14.4;16.3;13.6;16.1
+2026-09-15,lat+0.75_lon111.25,0.75,111.25,Sintang,Kalimantan Barat,ID,1.8,Low,Rendah,0.2843,False,Low,6.1,7.7;7.8;9.3;9.2;12.5
+2026-09-15,lat+0.75_lon111.75,0.75,111.75,Sintang,Kalimantan Barat,ID,0.0,Low,Rendah,0.2651,False,Low,6.0,7.4;8.9;9.3;10.5;13.4
+2026-09-15,lat+0.75_lon112.25,0.75,112.25,Putussibau,Kalimantan Barat,ID,35.4,Low,Rendah,0.4487,True,Medium,61.1,57.8;58.6;57.7;60.0;57.9
+2026-09-15,lat+0.75_lon112.75,0.75,112.75,Putussibau,Kalimantan Barat,ID,57.5,Low,Rendah,0.3996,True,Medium,61.1,56.6;57.7;57.1;59.2;57.5
+2026-09-15,lat+0.75_lon113.25,0.75,113.25,Putussibau,Kalimantan Barat,ID,0.0,Low,Rendah,0.3594,True,Medium,106.5,104.2;106.9;105.0;108.1;104.9
+2026-09-15,lat+0.75_lon113.75,0.75,113.75,Putussibau,Kalimantan Barat,ID,0.0,Low,Rendah,0.2362,False,Low,124.6,124.6;128.1;127.5;131.9;131.5
+2026-09-15,lat+0.75_lon114.25,0.75,114.25,Ujoh Bilang,Kalimantan Timur,ID,0.0,Medium,Sedang,0.3909,True,Medium,218.8,215.8;219.8;223.7;227.0;224.4
+2026-09-15,lat+0.75_lon114.75,0.75,114.75,Ujoh Bilang,Kalimantan Timur,ID,0.0,High,Tinggi,0.655,True,High,269.0,263.3;269.2;274.0;274.5;271.9
+2026-09-15,lat+0.75_lon115.25,0.75,115.25,Ujoh Bilang,Kalimantan Timur,ID,0.0,High,Tinggi,0.655,True,High,269.0,263.3;269.2;274.0;274.5;271.9
+2026-09-15,lat+0.75_lon115.75,0.75,115.75,Ujoh Bilang,Kalimantan Timur,ID,0.1,Medium,Sedang,0.5443,True,Medium,231.2,223.2;227.4;231.9;235.1;236.3
+2026-09-15,lat+0.75_lon116.25,0.75,116.25,Sendawar,Kalimantan Timur,ID,0.0,Medium,Sedang,0.5861,True,Medium,223.5,213.9;218.5;224.0;220.1;219.7
+2026-09-15,lat+0.75_lon116.75,0.75,116.75,Sangatta,Kalimantan Timur,ID,0.0,Medium,Sedang,0.9718,True,Medium,221.6,213.8;218.7;223.6;222.0;217.7
+2026-09-15,lat+0.75_lon117.25,0.75,117.25,Sangatta,Kalimantan Timur,ID,0.3,Medium,Sedang,1.0,True,Medium,205.5,194.8;198.2;204.9;202.3;198.5
+2026-09-15,lat+1.25_lon109.25,1.25,109.25,Sambas,Kalimantan Barat,ID,20.0,Low,Rendah,0.3594,True,Medium,17.9,16.5;18.9;18.6;17.7;16.9
+2026-09-15,lat+1.25_lon109.75,1.25,109.75,Sambas,Kalimantan Barat,ID,20.9,Low,Rendah,0.4487,True,Medium,23.4,19.6;20.0;20.0;17.6;17.5
+2026-09-15,lat+1.25_lon110.25,1.25,110.25,Kuching,Sarawak,MY,0.1,Low,Rendah,0.4487,True,Medium,23.4,19.4;19.8;19.9;17.0;16.8
+2026-09-15,lat+1.25_lon110.75,1.25,110.75,Kuching,Sarawak,MY,44.5,Low,Rendah,0.2975,False,Low,15.3,16.1;14.5;16.2;14.3;16.1
+2026-09-15,lat+1.25_lon111.25,1.25,111.25,Sri Aman,Sarawak,MY,30.6,Low,Rendah,0.2651,False,Low,6.2,6.0;7.2;8.9;8.4;11.7
+2026-09-15,lat+1.25_lon111.75,1.25,111.75,Sri Aman,Sarawak,MY,0.0,Low,Rendah,0.2651,False,Low,6.1,13.6;15.6;16.3;15.5;18.3
+2026-09-15,lat+1.25_lon112.25,1.25,112.25,Putussibau,Kalimantan Barat,ID,1.3,Low,Rendah,0.3561,True,Medium,30.3,30.9;32.2;33.4;32.3;32.7
+2026-09-15,lat+1.25_lon112.75,1.25,112.75,Putussibau,Kalimantan Barat,ID,0.0,Low,Rendah,0.2975,False,Low,30.3,30.9;32.2;33.4;32.4;32.7
+2026-09-15,lat+1.25_lon113.25,1.25,113.25,Putussibau,Kalimantan Barat,ID,0.0,Low,Rendah,0.2756,False,Low,29.2,27.3;29.4;30.3;29.0;30.2
+2026-09-15,lat+1.25_lon113.75,1.25,113.75,Putussibau,Kalimantan Barat,ID,0.1,Low,Rendah,0.3324,True,Medium,40.5,35.5;38.0;37.6;37.8;40.2
+2026-09-15,lat+1.25_lon114.25,1.25,114.25,Ujoh Bilang,Kalimantan Timur,ID,0.3,Low,Rendah,0.1806,False,Low,60.4,51.8;54.9;56.1;56.4;60.8
+2026-09-15,lat+1.25_lon114.75,1.25,114.75,Ujoh Bilang,Kalimantan Timur,ID,0.0,Low,Rendah,0.2362,False,Low,112.8,105.6;108.7;110.7;113.1;116.4
+2026-09-15,lat+1.25_lon115.25,1.25,115.25,Long Nawang,Kalimantan Utara,ID,0.0,Low,Rendah,0.2362,False,Low,112.8,105.6;108.7;110.7;113.1;116.4
+2026-09-15,lat+1.25_lon115.75,1.25,115.75,Ujoh Bilang,Kalimantan Timur,ID,0.9,Medium,Sedang,0.101,False,Medium,126.4,120.2;121.7;125.2;128.1;132.1
+2026-09-15,lat+1.25_lon116.25,1.25,116.25,Ujoh Bilang,Kalimantan Timur,ID,0.2,Low,Rendah,0.1572,False,Low,112.2,107.0;107.7;113.2;113.8;119.6
+2026-09-15,lat+1.25_lon116.75,1.25,116.75,Sangatta,Kalimantan Timur,ID,0.0,Medium,Sedang,0.6399,True,Medium,134.2,128.5;131.4;135.2;133.7;135.5
+2026-09-15,lat+1.25_lon117.25,1.25,117.25,Sangatta,Kalimantan Timur,ID,0.3,Low,Rendah,0.94,True,Medium,117.7,107.8;108.4;114.4;115.7;121.4
+2026-09-15,lat+1.25_lon117.75,1.25,117.75,Sangatta,Kalimantan Timur,ID,0.0,Low,Rendah,0.8198,True,Medium,117.7,107.8;108.3;114.3;115.7;121.4
+2026-09-15,lat+1.25_lon118.25,1.25,118.25,Sangatta,Kalimantan Timur,ID,2.7,Medium,Sedang,0.8883,True,Medium,157.2,144.2;143.6;147.5;148.5;153.0
+2026-09-15,lat+1.75_lon109.75,1.75,109.75,Kuching,Sarawak,MY,4.1,Low,Rendah,0.2975,False,Low,14.3,19.4;17.2;16.2;13.9;14.4
+2026-09-15,lat+1.75_lon111.25,1.75,111.25,Sri Aman,Sarawak,MY,68.0,Low,Rendah,0.2651,False,Low,17.5,18.2;20.5;20.7;18.4;18.0
+2026-09-15,lat+1.75_lon111.75,1.75,111.75,Sibu,Sarawak,MY,0.0,Low,Rendah,0.3594,True,Medium,26.8,29.5;29.7;30.5;28.7;29.0
+2026-09-15,lat+1.75_lon112.25,1.75,112.25,Sibu,Sarawak,MY,1.1,Low,Rendah,0.2975,False,Low,17.8,20.1;21.5;23.2;19.0;20.0
+2026-09-15,lat+1.75_lon112.75,1.75,112.75,Kapit,Sarawak,MY,0.0,Low,Rendah,0.2843,False,Low,17.8,20.1;21.6;23.2;19.0;20.0
+2026-09-15,lat+1.75_lon113.25,1.75,113.25,Kapit,Sarawak,MY,0.0,Low,Rendah,0.2362,False,Low,5.9,10.1;12.1;14.2;10.1;12.3
+2026-09-15,lat+1.75_lon113.75,1.75,113.75,Kapit,Sarawak,MY,0.0,Low,Rendah,0.2272,False,Low,6.7,10.0;11.8;14.1;11.4;14.6
+2026-09-15,lat+1.75_lon114.25,1.75,114.25,Belaga,Sarawak,MY,0.0,Low,Rendah,0.1383,False,Low,6.2,3.3;4.8;8.3;6.2;10.7
+2026-09-15,lat+1.75_lon114.75,1.75,114.75,Long Nawang,Kalimantan Utara,ID,0.2,Low,Rendah,0.0627,False,Low,6.1,2.2;2.6;6.2;4.4;10.0
+2026-09-15,lat+1.75_lon115.25,1.75,115.25,Long Nawang,Kalimantan Utara,ID,0.0,Low,Rendah,0.0831,False,Low,6.1,2.2;2.6;6.2;4.4;10.0
+2026-09-15,lat+1.75_lon115.75,1.75,115.75,Long Nawang,Kalimantan Utara,ID,0.0,Low,Rendah,0.2603,False,Low,53.6,42.5;43.6;46.8;47.3;55.0
+2026-09-15,lat+1.75_lon116.25,1.75,116.25,Tanjung Redeb,Kalimantan Timur,ID,0.9,Low,Rendah,0.1572,False,Low,70.5,63.1;64.0;69.0;68.7;77.3
+2026-09-15,lat+1.75_lon116.75,1.75,116.75,Tanjung Redeb,Kalimantan Timur,ID,0.0,Low,Rendah,0.5061,True,Medium,104.8,97.5;100.1;103.4;102.7;105.8
+2026-09-15,lat+1.75_lon117.25,1.75,117.25,Tanjung Redeb,Kalimantan Timur,ID,0.0,Low,Rendah,0.94,True,Medium,108.1,101.6;98.6;105.2;105.8;112.3
+2026-09-15,lat+1.75_lon117.75,1.75,117.75,Tanjung Redeb,Kalimantan Timur,ID,1.2,Low,Rendah,0.94,True,Medium,108.1,101.7;98.6;105.2;105.9;112.4
+2026-09-15,lat+2.25_lon111.25,2.25,111.25,Sibu,Sarawak,MY,0.0,Low,Rendah,0.3909,True,Medium,41.2,41.9;40.2;39.5;35.9;32.6
+2026-09-15,lat+2.25_lon111.75,2.25,111.75,Sibu,Sarawak,MY,47.0,Low,Rendah,0.4487,True,Medium,43.3,40.9;40.0;40.3;37.1;37.7
+2026-09-15,lat+2.25_lon112.25,2.25,112.25,Sibu,Sarawak,MY,0.0,Low,Rendah,0.1886,False,Low,11.1,14.9;16.3;18.2;12.2;12.6
+2026-09-15,lat+2.25_lon112.75,2.25,112.75,Kapit,Sarawak,MY,0.0,Low,Rendah,0.1886,False,Low,11.1,14.9;16.3;18.2;12.2;12.6
+2026-09-15,lat+2.25_lon113.25,2.25,113.25,Kapit,Sarawak,MY,0.0,Low,Rendah,0.2362,False,Low,6.0,8.3;10.1;12.4;7.5;9.0
+2026-09-15,lat+2.25_lon113.75,2.25,113.75,Belaga,Sarawak,MY,0.0,Low,Rendah,0.2651,False,Low,6.1,9.5;10.6;14.1;10.5;13.0
+2026-09-15,lat+2.25_lon114.25,2.25,114.25,Belaga,Sarawak,MY,0.0,Low,Rendah,0.1383,False,Low,5.5,2.9;3.0;7.2;5.5;10.2
+2026-09-15,lat+2.25_lon114.75,2.25,114.75,Belaga,Sarawak,MY,0.2,Low,Rendah,0.0831,False,Low,28.9,20.8;21.3;24.7;25.2;31.7
+2026-09-15,lat+2.25_lon115.25,2.25,115.25,Long Nawang,Kalimantan Utara,ID,0.0,Low,Rendah,0.1572,False,Low,28.9,20.8;21.3;24.7;25.2;31.7
+2026-09-15,lat+2.25_lon115.75,2.25,115.75,Long Nawang,Kalimantan Utara,ID,0.0,Low,Rendah,0.1572,False,Low,14.9,10.2;10.2;14.8;13.2;18.5
+2026-09-15,lat+2.25_lon116.25,2.25,116.25,Tanjung Selor,Kalimantan Utara,ID,0.0,Low,Rendah,0.2756,False,Low,84.1,76.6;78.6;82.0;81.2;86.9
+2026-09-15,lat+2.25_lon116.75,2.25,116.75,Tanjung Redeb,Kalimantan Timur,ID,0.0,Low,Rendah,0.5061,True,Medium,108.0,101.0;104.2;107.5;105.0;106.7
+2026-09-15,lat+2.25_lon117.25,2.25,117.25,Tanjung Redeb,Kalimantan Timur,ID,1.2,Low,Rendah,0.8471,True,Medium,120.4,114.1;115.5;122.2;121.7;124.0
+2026-09-15,lat+2.25_lon117.75,2.25,117.75,Tanjung Redeb,Kalimantan Timur,ID,0.0,Low,Rendah,0.7605,True,Medium,120.4,114.0;115.5;122.1;121.7;124.0
+2026-09-15,lat+2.75_lon111.75,2.75,111.75,Sibu,Sarawak,MY,30.4,Low,Rendah,0.4487,True,Medium,42.0,40.1;37.2;37.7;33.5;33.0
+2026-09-15,lat+2.75_lon112.25,2.75,112.25,Sibu,Sarawak,MY,55.1,Low,Rendah,0.2756,False,Low,6.3,6.0;5.3;6.6;4.8;4.9
+2026-09-15,lat+2.75_lon112.75,2.75,112.75,Bintulu,Sarawak,MY,0.0,Low,Rendah,0.2843,False,Low,6.3,6.2;5.1;7.5;4.3;3.2
+2026-09-15,lat+2.75_lon113.25,2.75,113.25,Bintulu,Sarawak,MY,5.7,Low,Rendah,0.2118,False,Low,6.1,8.8;10.1;11.8;7.7;6.9
+2026-09-15,lat+2.75_lon113.75,2.75,113.75,Belaga,Sarawak,MY,0.8,Low,Rendah,0.2756,False,Low,11.0,13.1;15.1;18.2;13.2;14.9
+2026-09-15,lat+2.75_lon114.25,2.75,114.25,Belaga,Sarawak,MY,0.0,Low,Rendah,0.1806,False,Low,5.7,4.7;4.4;9.2;6.6;10.0
+2026-09-15,lat+2.75_lon114.75,2.75,114.75,Belaga,Sarawak,MY,0.0,Low,Rendah,0.1806,False,Low,28.2,18.2;18.1;22.1;20.0;25.4
+2026-09-15,lat+2.75_lon115.25,2.75,115.25,Long Nawang,Kalimantan Utara,ID,0.7,Low,Rendah,0.1141,False,Low,28.2,18.3;18.1;22.1;20.1;25.5
+2026-09-15,lat+2.75_lon115.75,2.75,115.75,Long Bawan,Kalimantan Utara,ID,0.0,Low,Rendah,0.1383,False,Low,18.2,12.5;12.7;17.8;16.4;20.7
+2026-09-15,lat+2.75_lon116.25,2.75,116.25,Malinau,Kalimantan Utara,ID,0.0,Low,Rendah,0.2756,False,Low,88.1,80.8;83.4;85.5;84.2;89.0
+2026-09-15,lat+2.75_lon116.75,2.75,116.75,Tanjung Selor,Kalimantan Utara,ID,0.0,Low,Rendah,0.4502,True,Medium,110.7,105.0;108.7;111.8;108.8;110.9
+2026-09-15,lat+2.75_lon117.25,2.75,117.25,Tanjung Selor,Kalimantan Utara,ID,0.0,Medium,Sedang,0.7379,True,Medium,130.9,122.9;122.1;128.5;127.5;129.0
+2026-09-15,lat+2.75_lon117.75,2.75,117.75,Tanjung Selor,Kalimantan Utara,ID,0.0,Medium,Sedang,0.7379,True,Medium,130.9,122.9;122.1;128.5;127.5;129.0
+2026-09-15,lat+3.25_lon113.25,3.25,113.25,Bintulu,Sarawak,MY,1.6,Low,Rendah,0.6818,True,Medium,38.4,37.1;34.6;33.8;28.6;26.8
+2026-09-15,lat+3.25_lon113.75,3.25,113.75,Belaga,Sarawak,MY,0.0,Low,Rendah,0.3996,True,Medium,37.6,35.7;36.7;39.2;31.9;32.9
+2026-09-15,lat+3.25_lon114.25,3.25,114.25,Belaga,Sarawak,MY,0.0,Low,Rendah,0.2975,False,Low,16.4,16.6;16.7;20.5;15.9;17.5
+2026-09-15,lat+3.25_lon114.75,3.25,114.75,Marudi,Sarawak,MY,0.1,Low,Rendah,0.2272,False,Low,14.6,10.3;10.1;15.1;12.3;16.4
+2026-09-15,lat+3.25_lon115.25,3.25,115.25,Marudi,Sarawak,MY,0.0,Low,Rendah,0.1886,False,Low,14.6,10.3;10.1;15.1;12.3;16.4
+2026-09-15,lat+3.25_lon115.75,3.25,115.75,Long Bawan,Kalimantan Utara,ID,0.0,Low,Rendah,0.1241,False,Low,9.0,7.9;6.6;12.9;12.5;17.5
+2026-09-15,lat+3.25_lon116.25,3.25,116.25,Malinau,Kalimantan Utara,ID,0.0,Low,Rendah,0.2651,False,Low,75.9,65.9;67.9;70.1;68.0;73.4
+2026-09-15,lat+3.25_lon116.75,3.25,116.75,Malinau,Kalimantan Utara,ID,0.0,Low,Rendah,0.5861,True,Medium,122.6,117.7;119.9;122.9;120.6;121.6
+2026-09-15,lat+3.25_lon117.25,3.25,117.25,Tarakan,Kalimantan Utara,ID,4.7,Medium,Sedang,0.8198,True,Medium,134.4,134.0;127.0;134.6;132.1;138.1
+2026-09-15,lat+3.75_lon113.75,3.75,113.75,Miri,Sarawak,MY,11.5,Low,Rendah,0.3996,True,Medium,103.6,89.3;87.7;85.2;82.7;76.2
+2026-09-15,lat+3.75_lon114.25,3.75,114.25,Marudi,Sarawak,MY,3.7,Low,Rendah,0.3909,True,Medium,31.9,29.0;28.4;30.9;25.9;26.2
+2026-09-15,lat+3.75_lon114.75,3.75,114.75,Marudi,Sarawak,MY,0.1,Low,Rendah,0.2975,False,Low,10.7,11.3;10.0;15.5;12.1;15.3
+2026-09-15,lat+3.75_lon115.25,3.75,115.25,Marudi,Sarawak,MY,0.0,Low,Rendah,0.2975,False,Low,10.7,11.3;10.0;15.5;12.1;15.3
+2026-09-15,lat+3.75_lon115.75,3.75,115.75,Long Bawan,Kalimantan Utara,ID,0.6,Low,Rendah,0.0831,False,Low,5.1,5.0;2.6;9.5;10.1;14.6
+2026-09-15,lat+3.75_lon116.25,3.75,116.25,Malinau,Kalimantan Utara,ID,0.0,Low,Rendah,0.2362,False,Low,49.0,38.0;39.0;42.3;39.8;46.7
+2026-09-15,lat+3.75_lon116.75,3.75,116.75,Malinau,Kalimantan Utara,ID,0.2,Low,Rendah,0.5061,True,Medium,98.0,91.7;93.7;95.7;93.0;96.6
+2026-09-15,lat+3.75_lon117.25,3.75,117.25,Nunukan,Kalimantan Utara,ID,52.6,Low,Rendah,0.5547,True,Medium,107.0,97.7;93.7;97.3;96.9;99.9
+2026-09-15,lat+3.75_lon117.75,3.75,117.75,Nunukan,Kalimantan Utara,ID,44.1,Low,Rendah,0.4487,True,Medium,107.0,98.0;94.0;97.5;96.9;99.8
+2026-09-15,lat+4.25_lon114.25,4.25,114.25,Marudi,Sarawak,MY,10.6,Low,Rendah,0.3594,True,Medium,46.2,41.6;39.9;41.2;37.5;35.2
+2026-09-15,lat+4.25_lon114.75,4.25,114.75,Bandar Seri Begawan,Brunei,BN,7.7,Low,Rendah,0.3561,True,Medium,25.6,28.1;25.4;29.4;26.3;27.7
+2026-09-15,lat+4.25_lon115.25,4.25,115.25,Lawas,Sarawak,MY,0.0,Low,Rendah,0.3561,True,Medium,25.6,28.0;25.4;29.5;26.3;27.5
+2026-09-15,lat+4.25_lon115.75,4.25,115.75,Sipitang,Sabah,MY,0.7,Low,Rendah,0.0647,False,Low,5.3,9.0;6.7;13.6;15.4;21.1
+2026-09-15,lat+4.25_lon116.25,4.25,116.25,Long Bawan,Kalimantan Utara,ID,0.0,Low,Rendah,0.2272,False,Low,41.1,28.6;29.6;33.3;31.2;38.5
+2026-09-15,lat+4.25_lon116.75,4.25,116.75,Malinau,Kalimantan Utara,ID,0.0,Low,Rendah,0.2272,False,Low,31.2,25.2;27.2;30.6;28.1;35.4
+2026-09-15,lat+4.25_lon117.25,4.25,117.25,Nunukan,Kalimantan Utara,ID,0.1,Low,Rendah,0.4502,True,Medium,33.6,28.6;29.5;32.8;30.0;34.4
+2026-09-15,lat+4.25_lon117.75,4.25,117.75,Tawau,Sabah,MY,0.0,Low,Rendah,0.4298,True,Medium,33.6,28.6;29.5;32.8;30.0;34.4
+2026-09-15,lat-0.25_lon109.25,-0.25,109.25,Pontianak,Kalimantan Barat,ID,47.6,Medium,Sedang,0.94,True,Medium,205.2,189.1;196.0;193.0;198.6;193.5
+2026-09-15,lat-0.25_lon109.75,-0.25,109.75,Pontianak,Kalimantan Barat,ID,82.7,Medium,Sedang,0.94,True,Medium,202.1,183.0;187.6;184.0;192.0;189.2
+2026-09-15,lat-0.25_lon110.25,-0.25,110.25,Sanggau,Kalimantan Barat,ID,0.7,Medium,Sedang,0.94,True,Medium,202.1,185.4;189.2;186.0;189.7;186.2
+2026-09-15,lat-0.25_lon110.75,-0.25,110.75,Sekadau,Kalimantan Barat,ID,0.4,Low,Rendah,0.8384,True,Medium,120.4,106.3;105.7;104.8;104.2;105.0
+2026-09-15,lat-0.25_lon111.25,-0.25,111.25,Sintang,Kalimantan Barat,ID,0.8,Low,Rendah,0.655,True,Medium,96.1,92.0;92.8;90.1;89.1;90.5
+2026-09-15,lat-0.25_lon111.75,-0.25,111.75,Nanga Pinoh,Kalimantan Barat,ID,14.6,Low,Rendah,0.7605,True,Medium,108.1,104.9;106.0;103.2;103.0;104.0
+2026-09-15,lat-0.25_lon112.25,-0.25,112.25,Nanga Pinoh,Kalimantan Barat,ID,0.5,High,Tinggi,0.8883,True,High,272.3,277.2;280.8;284.4;281.3;270.6
+2026-09-15,lat-0.25_lon112.75,-0.25,112.75,Nanga Pinoh,Kalimantan Barat,ID,0.0,High,Tinggi,0.8198,True,High,272.3,277.2;280.8;284.4;281.2;270.6
+2026-09-15,lat-0.25_lon113.25,-0.25,113.25,Putussibau,Kalimantan Barat,ID,0.4,Critical,Tinggi,0.8384,True,Critical,397.2,385.1;397.8;394.7;394.2;393.7
+2026-09-15,lat-0.25_lon113.75,-0.25,113.75,Kuala Kurun,Kalimantan Tengah,ID,0.1,Critical,Tinggi,0.7605,True,Critical,398.7,386.7;398.7;395.8;395.7;395.0
+2026-09-15,lat-0.25_lon114.25,-0.25,114.25,Puruk Cahu,Kalimantan Tengah,ID,0.4,Critical,Tinggi,1.0,True,Critical,414.0,359.8;378.9;381.3;389.3;412.9
+2026-09-15,lat-0.25_lon114.75,-0.25,114.75,Puruk Cahu,Kalimantan Tengah,ID,0.5,Critical,Tinggi,1.0,True,Critical,362.2,337.0;356.2;358.7;365.7;385.2
+2026-09-15,lat-0.25_lon115.25,-0.25,115.25,Sendawar,Kalimantan Timur,ID,0.0,Critical,Tinggi,1.0,True,Critical,362.2,337.0;356.2;358.7;365.7;385.2
+2026-09-15,lat-0.25_lon115.75,-0.25,115.75,Sendawar,Kalimantan Timur,ID,0.0,Critical,Tinggi,1.0,True,Critical,357.0,339.4;356.3;358.7;363.0;382.7
+2026-09-15,lat-0.25_lon116.25,-0.25,116.25,Sendawar,Kalimantan Timur,ID,58.5,High,Tinggi,1.0,True,High,298.8,277.0;292.0;298.4;303.5;323.8
+2026-09-15,lat-0.25_lon116.75,-0.25,116.75,Tenggarong,Kalimantan Timur,ID,7.7,High,Tinggi,1.0,True,High,294.0,270.9;285.7;290.6;296.7;315.3
+2026-09-15,lat-0.25_lon117.25,-0.25,117.25,Samarinda,Kalimantan Timur,ID,4.1,High,Tinggi,1.0,True,High,307.2,292.6;311.3;314.3;323.7;333.7
+2026-09-15,lat-0.75_lon109.25,-0.75,109.25,Pontianak,Kalimantan Barat,ID,0.0,High,Tinggi,0.94,True,High,293.5,306.8;314.4;318.0;314.2;305.2
+2026-09-15,lat-0.75_lon109.75,-0.75,109.75,Sukadana,Kalimantan Barat,ID,48.4,High,Tinggi,1.0,True,High,278.5,287.0;295.6;297.8;301.8;293.0
+2026-09-15,lat-0.75_lon110.25,-0.75,110.25,Sukadana,Kalimantan Barat,ID,2.4,High,Tinggi,1.0,True,High,278.5,288.2;296.2;298.2;300.8;291.2
+2026-09-15,lat-0.75_lon110.75,-0.75,110.75,Sekadau,Kalimantan Barat,ID,0.6,Medium,Sedang,1.0,True,Medium,245.0,245.7;248.9;253.5;250.5;242.6
+2026-09-15,lat-0.75_lon111.25,-0.75,111.25,Nanga Pinoh,Kalimantan Barat,ID,0.3,High,Tinggi,0.9592,True,High,265.0,265.9;269.0;274.7;269.3;260.5
+2026-09-15,lat-0.75_lon111.75,-0.75,111.75,Nanga Pinoh,Kalimantan Barat,ID,1.4,High,Tinggi,0.9718,True,High,262.3,262.8;266.6;270.8;269.6;261.3
+2026-09-15,lat-0.75_lon112.25,-0.75,112.25,Kasongan,Kalimantan Tengah,ID,0.1,Critical,Tinggi,1.0,True,Critical,415.4,406.3;409.3;411.9;406.2;401.4
+2026-09-15,lat-0.75_lon112.75,-0.75,112.75,Kuala Kurun,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,415.4,406.3;409.3;411.9;406.2;401.4
+2026-09-15,lat-0.75_lon113.25,-0.75,113.25,Kuala Kurun,Kalimantan Tengah,ID,1.1,Critical,Tinggi,1.0,True,Critical,416.7,365.1;386.4;387.5;394.7;417.1
+2026-09-15,lat-0.75_lon113.75,-0.75,113.75,Kuala Kurun,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,428.3,373.5;395.8;396.0;401.2;422.9
+2026-09-15,lat-0.75_lon114.25,-0.75,114.25,Puruk Cahu,Kalimantan Tengah,ID,1.7,Critical,Tinggi,1.0,True,Critical,431.4,381.2;399.4;402.0;406.5;430.2
+2026-09-15,lat-0.75_lon114.75,-0.75,114.75,Puruk Cahu,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,366.8,343.6;363.1;365.7;369.6;387.9
+2026-09-15,lat-0.75_lon115.25,-0.75,115.25,Muara Teweh,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,366.8,343.6;363.1;365.7;369.6;387.9
+2026-09-15,lat-0.75_lon115.75,-0.75,115.75,Sendawar,Kalimantan Timur,ID,1.9,Critical,Tinggi,1.0,True,Critical,357.4,343.8;359.9;363.4;367.2;387.8
+2026-09-15,lat-0.75_lon116.25,-0.75,116.25,Sendawar,Kalimantan Timur,ID,10.5,High,Tinggi,1.0,True,High,296.3,286.1;299.5;305.7;310.4;331.9
+2026-09-15,lat-0.75_lon116.75,-0.75,116.75,Tenggarong,Kalimantan Timur,ID,0.0,High,Tinggi,1.0,True,High,290.4,273.2;288.8;293.8;299.1;317.9
+2026-09-15,lat-0.75_lon117.25,-0.75,117.25,Samarinda,Kalimantan Timur,ID,1.0,High,Tinggi,1.0,True,High,322.2,315.3;325.2;323.4;340.8;347.3
+2026-09-15,lat-1.25_lon110.25,-1.25,110.25,Sukadana,Kalimantan Barat,ID,2.5,Critical,Tinggi,0.9718,True,Critical,338.7,370.0;381.5;380.5;383.4;382.8
+2026-09-15,lat-1.25_lon110.75,-1.25,110.75,Sukadana,Kalimantan Barat,ID,0.6,Critical,Tinggi,1.0,True,Critical,358.2,385.9;392.7;390.5;393.5;394.5
+2026-09-15,lat-1.25_lon111.25,-1.25,111.25,Nanga Pinoh,Kalimantan Barat,ID,0.1,Critical,Tinggi,1.0,True,Critical,452.5,431.5;435.1;440.6;430.8;431.5
+2026-09-15,lat-1.25_lon111.75,-1.25,111.75,Nanga Bulik,Kalimantan Tengah,ID,0.3,Critical,Tinggi,1.0,True,Critical,441.7,417.5;419.2;426.9;415.6;414.9
+2026-09-15,lat-1.25_lon112.25,-1.25,112.25,Kasongan,Kalimantan Tengah,ID,0.5,Critical,Tinggi,1.0,True,Critical,438.8,379.4;401.1;404.0;409.7;430.5
+2026-09-15,lat-1.25_lon112.75,-1.25,112.75,Kasongan,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,438.8,379.5;401.1;404.0;409.7;430.5
+2026-09-15,lat-1.25_lon113.25,-1.25,113.25,Kuala Kurun,Kalimantan Tengah,ID,0.6,Critical,Tinggi,1.0,True,Critical,436.2,396.2;413.6;414.0;417.3;443.8
+2026-09-15,lat-1.25_lon113.75,-1.25,113.75,Kuala Kurun,Kalimantan Tengah,ID,1.8,Critical,Tinggi,1.0,True,Critical,439.6,409.5;420.4;421.2;426.0;456.1
+2026-09-15,lat-1.25_lon114.25,-1.25,114.25,Kuala Kurun,Kalimantan Tengah,ID,1.1,Critical,Tinggi,1.0,True,Critical,450.7,418.0;425.7;424.8;434.5;462.6
+2026-09-15,lat-1.25_lon114.75,-1.25,114.75,Muara Teweh,Kalimantan Tengah,ID,2.9,Critical,Tinggi,1.0,True,Critical,369.7,361.7;375.7;381.1;383.2;407.4
+2026-09-15,lat-1.25_lon115.25,-1.25,115.25,Muara Teweh,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,369.7,362.0;376.0;381.3;383.3;407.4
+2026-09-15,lat-1.25_lon115.75,-1.25,115.75,Muara Teweh,Kalimantan Tengah,ID,2.6,Critical,Tinggi,1.0,True,Critical,360.2,345.6;363.7;367.7;371.1;392.0
+2026-09-15,lat-1.25_lon116.25,-1.25,116.25,Balikpapan,Kalimantan Timur,ID,0.0,High,Tinggi,1.0,True,High,288.2,272.7;289.1;294.6;300.1;320.1
+2026-09-15,lat-1.25_lon116.75,-1.25,116.75,Balikpapan,Kalimantan Timur,ID,0.0,Critical,Tinggi,1.0,True,Critical,340.2,339.3;353.7;357.3;359.8;383.6
+2026-09-15,lat-1.75_lon110.25,-1.75,110.25,Ketapang,Kalimantan Barat,ID,42.1,Critical,Tinggi,1.0,True,Critical,391.1,409.6;419.4;413.8;426.8;433.6
+2026-09-15,lat-1.75_lon110.75,-1.75,110.75,Ketapang,Kalimantan Barat,ID,0.0,Critical,Tinggi,1.0,True,Critical,422.2,435.4;444.0;431.4;446.1;459.8
+2026-09-15,lat-1.75_lon111.25,-1.75,111.25,Nanga Bulik,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,479.1,398.5;412.4;406.8;419.6;436.7
+2026-09-15,lat-1.75_lon111.75,-1.75,111.75,Nanga Bulik,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,482.7,387.9;405.0;400.7;410.8;425.0
+2026-09-15,lat-1.75_lon112.25,-1.75,112.25,Sampit,Kalimantan Tengah,ID,0.2,Critical,Tinggi,1.0,True,Critical,478.8,384.1;410.7;416.5;416.9;430.0
+2026-09-15,lat-1.75_lon112.75,-1.75,112.75,Kasongan,Kalimantan Tengah,ID,4.2,Critical,Tinggi,1.0,True,Critical,478.8,384.0;410.7;416.5;416.9;430.1
+2026-09-15,lat-1.75_lon113.25,-1.75,113.25,Kasongan,Kalimantan Tengah,ID,23.8,Critical,Tinggi,1.0,True,Critical,462.9,412.5;425.0;426.8;434.2;458.6
+2026-09-15,lat-1.75_lon113.75,-1.75,113.75,Kasongan,Kalimantan Tengah,ID,15.1,Critical,Tinggi,1.0,True,Critical,455.6,421.4;430.9;426.7;439.0;467.2
+2026-09-15,lat-1.75_lon114.25,-1.75,114.25,Palangka Raya,Kalimantan Tengah,ID,21.2,Critical,Tinggi,1.0,True,Critical,465.6,414.5;425.1;421.1;433.4;457.9
+2026-09-15,lat-1.75_lon114.75,-1.75,114.75,Buntok,Kalimantan Tengah,ID,37.0,Critical,Tinggi,1.0,True,Critical,380.9,360.8;381.3;382.6;390.4;409.6
+2026-09-15,lat-1.75_lon115.25,-1.75,115.25,Tamiang Layang,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,380.9,364.2;383.8;384.2;391.7;410.3
+2026-09-15,lat-1.75_lon115.75,-1.75,115.75,Tanah Grogot,Kalimantan Timur,ID,1.6,Critical,Tinggi,1.0,True,Critical,367.0,346.7;365.7;369.2;374.3;395.5
+2026-09-15,lat-1.75_lon116.25,-1.75,116.25,Tanah Grogot,Kalimantan Timur,ID,4.6,High,Tinggi,1.0,True,High,299.1,284.7;302.8;307.4;313.0;332.0
+2026-09-15,lat-2.25_lon110.25,-2.25,110.25,Ketapang,Kalimantan Barat,ID,39.9,Critical,Tinggi,1.0,True,Critical,429.0,449.3;449.6;448.4;454.9;464.9
+2026-09-15,lat-2.25_lon110.75,-2.25,110.75,Ketapang,Kalimantan Barat,ID,2.2,Critical,Tinggi,1.0,True,Critical,476.2,439.5;452.6;438.7;452.6;459.7
+2026-09-15,lat-2.25_lon111.25,-2.25,111.25,Nanga Bulik,Kalimantan Tengah,ID,0.2,Critical,Tinggi,1.0,True,Critical,507.0,360.7;379.4;387.4;398.6;422.7
+2026-09-15,lat-2.25_lon111.75,-2.25,111.75,Pangkalan Bun,Kalimantan Tengah,ID,0.0,Critical,Tinggi,1.0,True,Critical,515.6,326.9;363.0;372.6;376.3;393.4
+2026-09-15,lat-2.25_lon112.25,-2.25,112.25,Pangkalan Bun,Kalimantan Tengah,ID,2.6,Critical,Tinggi,1.0,True,Critical,507.3,380.8;403.7;411.4;415.8;426.4
+2026-09-15,lat-2.25_lon112.75,-2.25,112.75,Sampit,Kalimantan Tengah,ID,37.4,Critical,Tinggi,1.0,True,Critical,507.3,379.2;403.6;411.1;415.5;426.1
+2026-09-15,lat-2.25_lon113.25,-2.25,113.25,Kasongan,Kalimantan Tengah,ID,79.3,Critical,Tinggi,1.0,True,Critical,478.7,399.9;415.7;419.3;430.7;449.7
+2026-09-15,lat-2.25_lon113.75,-2.25,113.75,Palangka Raya,Kalimantan Tengah,ID,75.9,Critical,Tinggi,1.0,True,Critical,473.3,428.7;436.7;432.2;447.6;476.0
+2026-09-15,lat-2.25_lon114.25,-2.25,114.25,Palangka Raya,Kalimantan Tengah,ID,80.4,Critical,Tinggi,1.0,True,Critical,478.1,427.4;433.8;432.9;446.0;474.0
+2026-09-15,lat-2.25_lon114.75,-2.25,114.75,Tamiang Layang,Kalimantan Tengah,ID,90.1,Critical,Tinggi,1.0,True,Critical,395.9,368.7;387.1;393.2;395.1;418.8
+2026-09-15,lat-2.25_lon115.25,-2.25,115.25,Tanjung,Kalimantan Selatan,ID,28.2,Critical,Tinggi,1.0,True,Critical,395.9,375.7;393.5;398.0;398.8;421.2
+2026-09-15,lat-2.25_lon115.75,-2.25,115.75,Tanjung,Kalimantan Selatan,ID,0.0,Critical,Tinggi,1.0,True,Critical,402.1,378.7;398.1;401.1;403.4;424.3
+2026-09-15,lat-2.25_lon116.25,-2.25,116.25,Tanah Grogot,Kalimantan Timur,ID,8.4,High,Tinggi,1.0,True,High,331.6,323.9;343.2;347.9;352.0;371.8
+2026-09-15,lat-2.25_lon119.25,-2.25,119.25,Mamuju,Sulawesi Barat,ID,2.0,Critical,Tinggi,1.0,True,Critical,657.8,441.6;451.8;459.5;463.4;475.8
+2026-09-15,lat-2.75_lon110.25,-2.75,110.25,Ketapang,Kalimantan Barat,ID,0.0,Critical,Tinggi,1.0,True,Critical,475.7,458.1;452.1;454.3;459.4;465.9
+2026-09-15,lat-2.75_lon110.75,-2.75,110.75,Ketapang,Kalimantan Barat,ID,35.9,Critical,Tinggi,1.0,True,Critical,487.0,428.4;439.1;437.7;444.3;451.3
+2026-09-15,lat-2.75_lon111.25,-2.75,111.25,Sukamara,Kalimantan Tengah,ID,42.3,Critical,Tinggi,1.0,True,Critical,515.1,355.5;374.2;379.8;390.3;416.3
+2026-09-15,lat-2.75_lon111.75,-2.75,111.75,Pangkalan Bun,Kalimantan Tengah,ID,24.2,Critical,Tinggi,1.0,True,Critical,528.5,356.9;375.1;380.6;391.7;414.2
+2026-09-15,lat-2.75_lon112.25,-2.75,112.25,Pangkalan Bun,Kalimantan Tengah,ID,30.6,Critical,Tinggi,1.0,True,Critical,518.9,351.7;371.5;381.3;394.5;414.4
+2026-09-15,lat-2.75_lon112.75,-2.75,112.75,Sampit,Kalimantan Tengah,ID,52.4,Critical,Tinggi,1.0,True,Critical,518.9,348.3;369.7;379.2;392.8;413.0
+2026-09-15,lat-2.75_lon113.25,-2.75,113.25,Sampit,Kalimantan Tengah,ID,91.7,Critical,Tinggi,1.0,True,Critical,504.8,414.1;424.8;422.7;440.8;457.4
+2026-09-15,lat-2.75_lon113.75,-2.75,113.75,Pulang Pisau,Kalimantan Tengah,ID,100.0,Critical,Tinggi,1.0,True,Critical,507.1,411.1;423.8;420.1;435.9;455.5
+2026-09-15,lat-2.75_lon114.25,-2.75,114.25,Pulang Pisau,Kalimantan Tengah,ID,53.1,Critical,Tinggi,1.0,True,Critical,500.1,435.7;440.5;444.2;452.2;482.5
+2026-09-15,lat-2.75_lon114.75,-2.75,114.75,Marabahan,Kalimantan Selatan,ID,24.7,Critical,Tinggi,1.0,True,Critical,495.8,433.5;443.0;446.3;447.7;476.9
+2026-09-15,lat-2.75_lon115.25,-2.75,115.25,Kandangan,Kalimantan Selatan,ID,41.3,Critical,Tinggi,1.0,True,Critical,495.8,432.9;442.6;446.0;447.8;477.4
+2026-09-15,lat-2.75_lon115.75,-2.75,115.75,Barabai,Kalimantan Selatan,ID,0.4,Critical,Tinggi,1.0,True,Critical,397.7,382.0;400.1;403.1;405.6;428.7
+2026-09-15,lat-2.75_lon116.25,-2.75,116.25,Kotabaru,Kalimantan Selatan,ID,1.8,Critical,Tinggi,1.0,True,Critical,361.6,362.2;376.3;379.6;386.4;406.6
+2026-09-15,lat-2.75_lon119.25,-2.75,119.25,Mamuju,Sulawesi Barat,ID,0.0,Critical,Tinggi,1.0,True,Critical,608.4,388.0;412.8;419.8;423.2;446.5
+2026-09-15,lat-3.25_lon112.25,-3.25,112.25,Kuala Pembuang,Kalimantan Tengah,ID,51.6,Critical,Tinggi,1.0,True,Critical,519.3,397.0;409.0;412.9;428.8;451.9
+2026-09-15,lat-3.25_lon112.75,-3.25,112.75,Kuala Pembuang,Kalimantan Tengah,ID,74.2,Critical,Tinggi,1.0,True,Critical,519.3,394.0;407.3;411.0;427.3;450.5
+2026-09-15,lat-3.25_lon113.75,-3.25,113.75,Kuala Kapuas,Kalimantan Tengah,ID,58.3,Critical,Tinggi,1.0,True,Critical,518.4,380.4;399.8;399.2;413.3;434.0
+2026-09-15,lat-3.25_lon114.25,-3.25,114.25,Kuala Kapuas,Kalimantan Tengah,ID,38.2,Critical,Tinggi,1.0,True,Critical,555.4,420.7;430.5;434.1;446.9;472.7
+2026-09-15,lat-3.25_lon114.75,-3.25,114.75,Banjarmasin,Kalimantan Selatan,ID,24.3,Critical,Tinggi,1.0,True,Critical,558.5,434.2;441.1;444.7;453.6;482.1
+2026-09-15,lat-3.25_lon115.25,-3.25,115.25,Banjarbaru,Kalimantan Selatan,ID,0.6,Critical,Tinggi,1.0,True,Critical,558.5,434.8;441.0;444.8;452.9;481.4
+2026-09-15,lat-3.25_lon115.75,-3.25,115.75,Batulicin,Kalimantan Selatan,ID,0.0,Critical,Tinggi,1.0,True,Critical,493.6,421.1;430.1;432.7;439.4;471.1
+2026-09-15,lat-3.25_lon116.25,-3.25,116.25,Kotabaru,Kalimantan Selatan,ID,0.0,Critical,Tinggi,1.0,True,Critical,551.1,468.2;463.6;460.1;474.6;503.5
+2026-09-15,lat-3.25_lon119.25,-3.25,119.25,Majene,Sulawesi Barat,ID,0.0,Critical,Tinggi,1.0,True,Critical,601.4,368.4;394.3;403.0;409.3;435.1
+2026-09-15,lat-3.75_lon114.75,-3.75,114.75,Pelaihari,Kalimantan Selatan,ID,0.0,Critical,Tinggi,1.0,True,Critical,572.6,455.9;455.5;455.9;471.8;495.0
+2026-09-15,lat-3.75_lon115.25,-3.75,115.25,Pelaihari,Kalimantan Selatan,ID,0.0,Critical,Tinggi,1.0,True,Critical,572.6,455.9;455.5;455.9;471.8;495.0
+2026-09-15,lat-3.75_lon116.25,-3.75,116.25,Batulicin,Kalimantan Selatan,ID,3.1,Critical,Tinggi,1.0,True,Critical,622.8,468.6;461.8;459.0;480.2;493.5

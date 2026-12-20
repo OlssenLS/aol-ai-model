@@ -153,10 +153,10 @@ export function SimTab({
                 <Button
                   key={name}
                   type="button"
-                  size="xs"
+                  size="sm"
                   variant={preset === name ? "default" : "outline"}
                   onClick={() => applyPreset(name)}
-                  className="h-auto min-h-9 py-1 text-center text-xs whitespace-normal"
+                  className="h-auto min-h-11 py-1.5 text-center text-xs whitespace-normal md:min-h-9"
                 >
                   {t(`sim.preset.${name}`)}
                 </Button>
@@ -242,7 +242,7 @@ export function SimTab({
             </div>
           </div>
 
-          <Button type="button" variant="outline" size="sm" onClick={() => applyPreset("normal")}>
+          <Button type="button" variant="outline" className="h-11 md:h-9" onClick={() => applyPreset("normal")}>
             {t("sim.reset")}
           </Button>
         </CardContent>

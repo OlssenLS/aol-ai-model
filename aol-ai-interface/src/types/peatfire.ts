@@ -18,6 +18,9 @@ export interface MetaResponse {
   cells: number;
   model_version?: string;
   hotspots_max?: string | null;
+  static_mode?: boolean;
+  static_dates?: string[];
+  static_exported_at?: string;
 }
 
 export interface RiskCell {

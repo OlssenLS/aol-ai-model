@@ -71,7 +71,7 @@ export function SidePanel(props: SidePanelProps) {
   return (
     <aside id="side" className="overflow-y-auto border-t bg-background p-3.5 lg:border-t-0 lg:border-l">
       <Tabs value={sideMode} onValueChange={(v) => onChangeSideMode(v as SideMode)} className="gap-3.5">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid h-11 w-full grid-cols-4 md:h-9">
           {SIDE_MODES.map((m) => (
             <TabsTrigger key={m} value={m} className="text-xs">
               {t(`side.${m}`)}

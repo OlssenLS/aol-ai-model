@@ -150,7 +150,7 @@ export function MapCanvas({
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     const map = L.map(containerRef.current, { zoomControl: false, minZoom: 5, maxZoom: 13 });
-    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.control.zoom({ position: "topright" }).addTo(map);
     L.control.scale({ position: "bottomright", imperial: false }).addTo(map);
 
     const pane = (name: string, z: number, mouse: boolean) => {
@@ -622,5 +622,5 @@ export function MapCanvas({
     map.fitBounds([[-4.0, 108.5], [4.5, 119.5]], { paddingBottomRight: [0, 180] });
   }, [fitIslandNonce]);
 
-  return <div ref={containerRef} id="map" role="application" aria-label="map" className="h-full w-full" />;
+  return <div ref={containerRef} id="map" role="application" aria-label="map" className="relative z-0 isolate h-full w-full" />;
 }

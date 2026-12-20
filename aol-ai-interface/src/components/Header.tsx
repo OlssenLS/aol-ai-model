@@ -52,6 +52,19 @@ export function Header({
 
   const shiftDay = (delta: number) => {
     if (!date) return;
+    if (meta?.static_dates?.length) {
+      const idx = meta.static_dates.indexOf(date);
+      if (idx !== -1) {
+        const next = meta.static_dates[idx + delta];
+        if (next) onSelectDate(next);
+        return;
+      }
+      const candidates = meta.static_dates.filter((x) => (delta < 0 ? x < date : x > date));
+      if (candidates.length) {
+        onSelectDate(delta < 0 ? candidates[candidates.length - 1] : candidates[0]);
+      }
+      return;
+    }
     const d = new Date(`${date}T00:00:00Z`);
     d.setUTCDate(d.getUTCDate() + delta);
     onSelectDate(d.toISOString().slice(0, 10));
@@ -86,7 +99,7 @@ export function Header({
                 onNavigate(item.route);
               }}
               className={cn(
-                "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors lg:min-h-8",
+                "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-md px-3 text-sm font-medium transition-colors lg:h-8",
                 active
                   ? "bg-white/20 text-white shadow-[inset_0_-2px_0_#ffffff] dark:bg-primary/20 dark:text-primary dark:shadow-[inset_0_-2px_0_var(--primary)]"
                   : "text-white/85 hover:bg-white/12 hover:text-white dark:text-muted-foreground dark:hover:bg-muted dark:hover:text-foreground"
@@ -117,7 +130,7 @@ export function Header({
             title={t("hdr.prev")}
             disabled={!date || !meta || date <= meta.date_min}
             onClick={() => shiftDay(-1)}
-            className="min-h-11 min-w-11 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:min-h-8 lg:min-w-8"
+            className="h-11 w-11 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:h-8 lg:w-8"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
           </Button>
@@ -140,7 +153,7 @@ export function Header({
             title={t("hdr.next")}
             disabled={!date || !meta || date >= meta.date_max}
             onClick={() => shiftDay(1)}
-            className="min-h-11 min-w-11 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:min-h-8 lg:min-w-8"
+            className="h-11 w-11 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:h-8 lg:w-8"
           >
             <ChevronRight className="size-4" aria-hidden="true" />
           </Button>
@@ -151,7 +164,7 @@ export function Header({
             id="latestBtn"
             disabled={!meta || date === meta.date_max}
             onClick={() => meta && onSelectDate(meta.date_max)}
-            className="min-h-11 border-white/30 bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:min-h-8"
+            className="h-11 border-white/30 bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:h-8"
           >
             {t("hdr.latest")}
           </Button>
@@ -165,6 +178,7 @@ export function Header({
         >
           <SelectTrigger
             id="exampleSel"
+            size="sm"
             aria-label={t("hdr.examples")}
             className="h-11 w-[170px] border-white/25 bg-white text-xs font-medium text-[#18201c] dark:border-border dark:bg-secondary dark:text-foreground lg:h-8"
           >
@@ -183,7 +197,7 @@ export function Header({
           <span
             id="updatedBadge"
             title={meta.last_run ? t("hdr.updated", { date: fmtDateTime(lang, meta.last_run) }) : ""}
-            className="hidden items-center gap-1.5 rounded-md bg-white/15 px-2.5 py-1 text-xs font-medium whitespace-nowrap tabular-nums dark:bg-secondary dark:text-muted-foreground xl:inline-flex"
+            className="hidden h-8 items-center gap-1.5 rounded-md bg-white/15 px-2.5 text-xs font-medium whitespace-nowrap tabular-nums dark:bg-secondary dark:text-muted-foreground xl:inline-flex"
           >
             <span
               className={cn(
@@ -206,7 +220,7 @@ export function Header({
           onClick={toggleTheme}
           aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           title={resolvedTheme === "dark" ? "Light mode" : "Dark mode"}
-          className="min-h-11 min-w-11 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:min-h-8 lg:min-w-8"
+          className="h-11 w-11 border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:h-8 lg:w-8"
         >
           {resolvedTheme === "dark" ? (
             <Sun className="size-4" aria-hidden="true" />
@@ -221,7 +235,7 @@ export function Header({
           size="sm"
           id="langBtn"
           onClick={onToggleLang}
-          className="min-h-11 border-white/30 bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:min-h-8"
+          className="h-11 border-white/30 bg-white/10 px-2.5 text-xs font-semibold text-white hover:bg-white/20 hover:text-white dark:border-border dark:bg-secondary dark:text-foreground dark:hover:bg-accent lg:h-8"
         >
           {lang === "id" ? "EN" : "ID"}
         </Button>

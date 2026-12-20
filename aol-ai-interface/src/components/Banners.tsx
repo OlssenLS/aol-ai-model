@@ -17,6 +17,12 @@ export function Banners({ lang, route, meta, error }: BannersProps) {
   else if (error === "notReady") items.push({ kind: "err", text: t("banner.notReady") });
   else if (error) items.push({ kind: "err", text: t("error.generic", { msg: error }) });
 
+  if (meta?.static_mode) {
+    items.push({
+      kind: "info",
+      text: t("banner.static", { date: fmtDate(lang, meta.date_max) }),
+    });
+  }
   if (meta?.stale) {
     items.push({
       kind: "warn",
