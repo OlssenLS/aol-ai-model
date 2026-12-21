@@ -84,7 +84,9 @@ def refresh_oni():
     try:
         text = http_get(ONI_URL, timeout=60, retries=2)
         if text.lstrip().startswith("SEAS"):
-            with open(os.path.join("data", "raw", "oni", "oni.ascii.txt"), "w", encoding="utf-8") as fh:
+            oni_path = os.path.join("data", "raw", "oni", "oni.ascii.txt")
+            os.makedirs(os.path.dirname(oni_path), exist_ok=True)
+            with open(oni_path, "w", encoding="utf-8") as fh:
                 fh.write(text)
             log("ONI refreshed")
     except RuntimeError as err:

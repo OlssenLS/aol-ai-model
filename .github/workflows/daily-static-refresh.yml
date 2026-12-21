@@ -1,0 +1,93 @@
+name: Daily static data refresh
+
+on:
+  schedule:
+    # 01:00 UTC = 08:00 WIB every day
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-static-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements-server.txt
+
+      - name: Install runtime Python dependencies (CPU-only PyTorch)
+        run: |
+          pip install --upgrade pip
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-server.txt
+
+      - name: Download base datasets from GitHub Release (data-base)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/processed data/raw/oni data/raw/firms
+          gh release download data-base --pattern "cell_day.parquet" --dir data/processed --clobber
+          if gh release download data-base --pattern "firms.zip" --dir data/raw --clobber; then
+            python -c "import zipfile; zipfile.ZipFile('data/raw/firms.zip').extractall('data/raw/firms')"
+            rm -f data/raw/firms.zip
+          else
+            echo "::warning::firms.zip not found in release data-base; continuing with live hotspots only"
+          fi
+
+      - name: Cache live NASA POWER / FIRMS downloads
+        uses: actions/cache@v4
+        with:
+          path: data/live
+          key: live-data-${{ github.run_id }}
+          restore-keys: |
+            live-data-
+
+      - name: Fetch live weather, hotspots, run predictions & export static snapshots
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+        run: |
+          python scripts/update_live.py
+          python scripts/export_static.py --recent-days 10
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: aol-ai-interface/package-lock.json
+
+      - name: Rebuild frontend bundle
+        working-directory: aol-ai-interface
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push updated static snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aol-ai-interface/static/static-api aol-ai-interface/public
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+            exit 0
+          fi
+          DATA_MAX=$(python -c "import json; print(json.load(open('aol-ai-interface/static/static-api/meta.json'))['date_max'])")
+          git commit -m "chore(data): refresh static snapshot through ${DATA_MAX}"
+          git pull --rebase origin main
+          git push origin main
