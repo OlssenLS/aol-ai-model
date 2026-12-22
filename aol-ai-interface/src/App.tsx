@@ -658,7 +658,7 @@ function Dashboard() {
   }, [cellId, risk]);
 
   return (
-    <div className="flex h-dvh flex-col overflow-x-hidden bg-background text-foreground">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background text-foreground lg:h-dvh">
       <a className="skip-link" href="#main-content">
         {t("nav.skip")}
       </a>
@@ -682,7 +682,7 @@ function Dashboard() {
 
       <Banners lang={lang} route={route} meta={meta} error={error} />
 
-      <main id="main-content" tabIndex={-1} className="relative min-h-0 flex-1 overflow-y-auto focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="relative flex-1 focus:outline-none lg:min-h-0 lg:overflow-y-auto">
         {/* Map view */}
         <section
           id="view-peta"

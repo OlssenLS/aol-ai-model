@@ -76,7 +76,7 @@ export function Header({
     : [];
 
   return (
-    <header className="sticky top-0 z-40 flex flex-none flex-wrap items-center gap-x-4 gap-y-2 border-b border-primary/20 bg-primary px-3 py-2 text-primary-foreground dark:border-border dark:bg-card dark:text-foreground lg:px-4">
+    <header className="z-40 flex flex-none flex-wrap items-center gap-x-4 gap-y-2 border-b border-primary/20 bg-primary px-3 py-2 text-primary-foreground dark:border-border dark:bg-card dark:text-foreground lg:sticky lg:top-0 lg:px-4">
       <div className="flex min-w-0 flex-col">
         <h1 className="text-base font-bold tracking-tight leading-tight sm:text-[17px]">
           {t("app.short")}
