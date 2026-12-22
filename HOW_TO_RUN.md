@@ -27,34 +27,9 @@ Jika PowerShell menolak mengaktifkan venv, jalankan sekali:
 
 ---
 
-## 2. Pasang file backend baru
+## 2. Siapkan data mentah di `data\raw\`
 
-File backend dikirim terpisah dalam dua bagian.
-
-**a. File baru** (`backend-file-baru.zip`): ekstrak ke root repo. Isinya tidak menimpa apa pun.
-- `src\peatfire\server.py`
-- `tests\test_site.py`
-- `aol-ai-interface\public\heatmap-demo.html`
-
-**b. Perubahan pada file asli**, pilih salah satu cara:
-- **Timpa file**: ekstrak `file-asli-yang-diubah.zip` ke root repo, pilih "Replace" untuk `service.py`, `api.py`, `API.md`, `README.md`. Gunakan cara ini hanya jika Anda belum mengubah keempat file itu.
-- **Pakai patch**: taruh `perubahan-file-asli.patch` di root repo, lalu jalankan
-  `git apply --ignore-whitespace perubahan-file-asli.patch`
-  atau (tanpa git) `patch -p1 --binary < perubahan-file-asli.patch`.
-
-Perubahan pada file asli murni tambahan, tidak ada baris yang dihapus.
-
-**Cek berhasil:**
-```powershell
-Select-String heatmap src\peatfire\api.py      # harus ada hasilnya
-python -m pytest -q tests\test_site.py         # diharapkan 26 lulus
-```
-
----
-
-## 3. Siapkan data mentah di `data\raw\`
-
-Folder `data\raw\` tidak ikut di zip proyek (masuk `.gitignore`), jadi harus diisi sendiri.
+Folder `data\raw\`  masuk `.gitignore`, jadi harus diisi sendiri.
 
 | Data | Lokasi | Cara mendapatkan |
 |---|---|---|
@@ -63,7 +38,7 @@ Folder `data\raw\` tidak ikut di zip proyek (masuk `.gitignore`), jadi harus dii
 | Fraksi gambut Peat-ML | `data\raw\peat\Peat-ML_global_peatland_extent.nc` | Lihat 3c |
 | Hotspot MODIS (FIRMS) | `data\raw\firms\modis_sp_*.csv` | Lihat 3d |
 
-### 3a. NASA POWER
+### 2a. NASA POWER
 ```powershell
 python scripts\download_power.py
 ```
@@ -73,19 +48,21 @@ Cek jumlah file (harus 396):
 ```
 Jika unduhan terhenti di tengah jalan, jalankan ulang perintahnya dan cek lagi jumlahnya. Tanpa data lengkap, sel di sebagian wilayah tidak ikut diprediksi.
 
-### 3b. ONI
+### 2b. ONI
 Buat folder `data\raw\oni\` lalu taruh `oni.ascii.txt` di dalamnya. File yang sudah saya buat berasal dari `artifacts\v1\oni.csv` (format `SEAS  YR  ANOM`). Alternatif resmi: unduh `oni.ascii.txt` dari NOAA CPC (`https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt`).
 
 Catatan: kode sengaja memakai ONI **2 bulan sebelumnya** (`ONI_LAG_MONTHS = 2`), jadi nilai ONI pada bulan Mar 2015 diambil dari Jan 2015. Ini perilaku normal.
 
-### 3c. Peat-ML (fraksi gambut)
+### 2c. Peat-ML (fraksi gambut)
 1. Unduh dari Zenodo: `https://zenodo.org/records/7352284` (DOI `10.5281/zenodo.7352284`, versi 1.0, lisensi CC-BY 4.0). Berkasnya `Peat-ML_global_peatland_extent.zip` (sekitar 72 MB) berisi versi netCDF dan GeoTIFF.
 2. Ekstrak dan ambil file **netCDF (`.nc`)**, bukan GeoTIFF.
 3. Simpan sebagai `data\raw\peat\Peat-ML_global_peatland_extent.nc` (ganti nama jika berbeda).
 
 File ini tidak bisa dibuat dari data cuaca. Itu peta global hasil model peneliti lain, dan fraksi gambut adalah fitur penting model.
 
-### 3d. FIRMS (label hotspot)
+Note : sudah disertakan dalam folder data
+
+### 2d. FIRMS (label hotspot)
 Daftar gratis di NASA FIRMS untuk mendapat `MAP_KEY`, lalu:
 ```powershell
 $env:FIRMS_MAP_KEY = "isi_key_anda"
@@ -94,7 +71,7 @@ python scripts\download_firms.py
 
 ---
 
-## 4. Bangun tabel historis
+## 3. Bangun tabel historis
 
 ```powershell
 python scripts\build_dataset.py
@@ -102,11 +79,11 @@ python scripts\build_dataset.py
 
 Urutan yang dijalankan skrip: baca POWER, filter sel darat (223 sel), fitur bergulir, FWI, ONI dan gambut, lalu label hotspot. Hasilnya `data\processed\cell_day.parquet`.
 
-Jika berhenti dengan `FileNotFoundError`, lihat nama file di pesan error dan cocokkan dengan tabel di langkah 3.
+Jika berhenti dengan `FileNotFoundError`, lihat nama file di pesan error dan cocokkan dengan tabel di langkah 2.
 
 ---
 
-## 5. Buat data prediksi
+## 4. Buat data prediksi
 
 ```powershell
 python scripts\batch_predict.py
@@ -121,7 +98,7 @@ Skrip ini mengunduh cuaca terbaru dari NASA POWER, menghitung fitur, lalu menjal
 
 ---
 
-## 6. Jalankan server
+## 5. Jalankan server
 
 ```powershell
 uvicorn peatfire.server:app --app-dir src --host 0.0.0.0 --port 8000
@@ -141,7 +118,7 @@ Satu proses ini menyajikan API, dashboard, dan layer peta panas. Node tidak dipe
 
 ---
 
-## 7. Endpoint heatmap untuk frontend
+## 6. Endpoint heatmap untuk frontend
 
 `GET /api/v1/heatmap?date=YYYY-MM-DD` (tanggal opsional, default terbaru).
 
@@ -170,7 +147,7 @@ L.geoJSON(data, {
 
 ---
 
-## 8. Menghubungkan website lain
+## 7. Menghubungkan website lain
 
 Jika website Anda beda alamat dengan API, browser akan memblokir panggilan (CORS). Set sebelum menjalankan server:
 
@@ -186,7 +163,7 @@ Variabel lain: `PEATFIRE_WEB_DIR` (folder dashboard), `PEATFIRE_ROOT` (folder ya
 
 ---
 
-## 9. Pembaruan harian
+## 8. Pembaruan harian
 
 ```powershell
 python scripts\update_live.py
@@ -197,7 +174,7 @@ Untuk otomatis, jadwalkan kedua langkah itu sekali sehari dengan Task Scheduler 
 
 ---
 
-## 10. Struktur folder yang benar
+## 9. Struktur folder yang benar
 
 ```
 aol-ai-model/                      <- jalankan semua perintah dari sini
@@ -227,19 +204,19 @@ Kesalahan yang sering terjadi:
 
 ---
 
-## 11. Pemecahan masalah
+## 10. Pemecahan masalah
 
 | Gejala | Penyebab dan solusi |
 |---|---|
-| `503 prediction store missing` | `data\predictions\` belum ada. Jalankan langkah 5, lalu cek `data\predictions\meta.json` |
-| `FileNotFoundError ... oni.ascii.txt` | File ONI belum ditaruh. Lihat 3b |
-| `FileNotFoundError ... Peat-ML_...nc` | File gambut belum ada atau namanya beda. Lihat 3c |
-| `FileNotFoundError ... modis_sp_*.csv` | Data FIRMS belum diunduh. Lihat 3d |
-| `FileNotFoundError ... cell_day.parquet` | `build_dataset.py` belum sukses. Ulangi langkah 4 |
+| `503 prediction store missing` | `data\predictions\` belum ada. Jalankan langkah 4, lalu cek `data\predictions\meta.json` |
+| `FileNotFoundError ... oni.ascii.txt` | File ONI belum ditaruh. Lihat 2b |
+| `FileNotFoundError ... Peat-ML_...nc` | File gambut belum ada atau namanya beda. Lihat 2c |
+| `FileNotFoundError ... modis_sp_*.csv` | Data FIRMS belum diunduh. Lihat 2d |
+| `FileNotFoundError ... cell_day.parquet` | `build_dataset.py` belum sukses. Ulangi langkah 3 |
 | `update_live.py` gagal mengunduh | Periksa internet lalu ulangi. Hasil unduhan disimpan di `data\live\power\` |
 | Port 8000 dipakai | Ganti `--port 8001` |
-| Error CORS di browser | Set `PEATFIRE_CORS_ORIGINS` (langkah 8) |
-| Peta hanya menutupi sebagian Kalimantan | Data POWER belum lengkap (kurang dari 396 file). Ulangi 3a |
+| Error CORS di browser | Set `PEATFIRE_CORS_ORIGINS` (langkah 7) |
+| Peta hanya menutupi sebagian Kalimantan | Data POWER belum lengkap (kurang dari 396 file). Ulangi 2a |
 | Dashboard menampilkan "data usang" | Data lebih tua dari 7 hari. Jalankan `update_live.py` lalu restart server |
 | `tests\test_pipeline.py` gagal | Tes lama butuh model dan data asli. Jalankan setelah langkah 5 selesai |
 
