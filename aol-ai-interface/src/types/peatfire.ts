@@ -1,4 +1,4 @@
-export type RouteId = "peta" | "peringatan" | "akurasi" | "analog" | "model" | "tentang";
+export type RouteId = "peta" | "peringatan" | "akurasi" | "analog" | "model" | "tentang" | "darurat";
 export type SideMode = "sum" | "sim" | "patrol" | "area";
 export type LayerKind = "risk" | "prob" | "dc" | "delta";
 export type BasemapKind = "street" | "satellite" | "light";
