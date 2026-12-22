@@ -34,6 +34,7 @@ const NAV_ITEMS: Array<{ route: RouteId; key: string }> = [
   { route: "analog", key: "nav.analog" },
   { route: "model", key: "nav.model" },
   { route: "tentang", key: "nav.about" },
+  { route: "darurat", key: "nav.emergency" },
 ];
 
 export function Header({

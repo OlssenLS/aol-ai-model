@@ -7,6 +7,7 @@ import { AnalogPage } from "@/components/AnalogPage";
 import { Banners } from "@/components/Banners";
 import { CellDrawer } from "@/components/CellDrawer";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { EmergencyPage } from "@/components/EmergencyPage";
 import { Header } from "@/components/Header";
 import { MapCanvas } from "@/components/MapCanvas";
 import { MapOverlays } from "@/components/MapOverlays";
@@ -934,6 +935,7 @@ function Dashboard() {
 
         {route === "model" && <ModelPage lang={lang} info={modelInfo} />}
         {route === "tentang" && <AboutPage lang={lang} />}
+	{route === "darurat" && <EmergencyPage lang={lang} />}
       </main>
 
       <CellDrawer
