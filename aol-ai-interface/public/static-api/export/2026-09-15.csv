@@ -129,7 +129,7 @@ date,cell_id,lat,lon,town,province,country,peat_frac,risk_class,risk_level,p_hot
 2026-09-15,lat-0.25_lon111.75,-0.25,111.75,Nanga Pinoh,Kalimantan Barat,ID,14.6,Low,Rendah,0.7605,True,Medium,108.1,104.9;106.0;103.2;103.0;104.0
 2026-09-15,lat-0.25_lon112.25,-0.25,112.25,Nanga Pinoh,Kalimantan Barat,ID,0.5,High,Tinggi,0.8883,True,High,272.3,277.2;280.8;284.4;281.3;270.6
 2026-09-15,lat-0.25_lon112.75,-0.25,112.75,Nanga Pinoh,Kalimantan Barat,ID,0.0,High,Tinggi,0.8198,True,High,272.3,277.2;280.8;284.4;281.2;270.6
-2026-09-15,lat-0.25_lon113.25,-0.25,113.25,Putussibau,Kalimantan Barat,ID,0.4,Critical,Tinggi,0.8384,True,Critical,397.2,385.1;397.8;394.7;394.2;393.7
+2026-09-15,lat-0.25_lon113.25,-0.25,113.25,Putussibau,Kalimantan Barat,ID,0.4,Critical,Tinggi,0.8384,True,Critical,397.2,385.1;397.8;394.7;394.2;393.8
 2026-09-15,lat-0.25_lon113.75,-0.25,113.75,Kuala Kurun,Kalimantan Tengah,ID,0.1,Critical,Tinggi,0.7605,True,Critical,398.7,386.7;398.7;395.8;395.7;395.0
 2026-09-15,lat-0.25_lon114.25,-0.25,114.25,Puruk Cahu,Kalimantan Tengah,ID,0.4,Critical,Tinggi,1.0,True,Critical,414.0,359.8;378.9;381.3;389.3;412.9
 2026-09-15,lat-0.25_lon114.75,-0.25,114.75,Puruk Cahu,Kalimantan Tengah,ID,0.5,Critical,Tinggi,1.0,True,Critical,362.2,337.0;356.2;358.7;365.7;385.2
