@@ -158,7 +158,7 @@ date,cell_id,lat,lon,town,province,country,peat_frac,risk_class,risk_level,p_hot
 2026-12-25,lat-1.25_lon110.25,-1.25,110.25,Sukadana,Kalimantan Barat,ID,2.5,Low,Rendah,0.1241,False,Low,7.9,11.1;10.9;9.6;9.2;8.4
 2026-12-25,lat-1.25_lon110.75,-1.25,110.75,Sukadana,Kalimantan Barat,ID,0.6,Low,Rendah,0.2272,False,Low,6.0,8.5;8.5;7.8;10.6;10.8
 2026-12-25,lat-1.25_lon111.25,-1.25,111.25,Nanga Pinoh,Kalimantan Barat,ID,0.1,Low,Rendah,0.0872,False,Low,5.7,11.6;11.7;13.0;15.3;12.2
-2026-12-25,lat-1.25_lon111.75,-1.25,111.75,Nanga Bulik,Kalimantan Tengah,ID,0.3,Low,Rendah,0.1572,False,Low,5.8,11.3;11.9;11.2;12.3;13.5
+2026-12-25,lat-1.25_lon111.75,-1.25,111.75,Nanga Bulik,Kalimantan Tengah,ID,0.3,Low,Rendah,0.1572,False,Low,5.8,11.3;11.9;11.3;12.3;13.5
 2026-12-25,lat-1.25_lon112.25,-1.25,112.25,Kasongan,Kalimantan Tengah,ID,0.5,Low,Rendah,0.1886,False,Low,5.8,9.2;7.4;6.9;6.0;4.2
 2026-12-25,lat-1.25_lon112.75,-1.25,112.75,Kasongan,Kalimantan Tengah,ID,0.0,Low,Rendah,0.1661,False,Low,5.8,9.2;7.4;6.9;6.0;4.3
 2026-12-25,lat-1.25_lon113.25,-1.25,113.25,Kuala Kurun,Kalimantan Tengah,ID,0.6,Low,Rendah,0.2362,False,Low,5.8,7.4;5.7;5.8;4.9;4.0
